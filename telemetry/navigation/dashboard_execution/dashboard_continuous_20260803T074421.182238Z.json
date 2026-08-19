@@ -1,0 +1,73 @@
+{
+  "ended_at_utc": "2026-08-03T07:44:32.274116+00:00",
+  "fsm_samples": [],
+  "goal": {
+    "x": 1.518,
+    "y": -0.138,
+    "yaw": -0.109955743
+  },
+  "interface": "eno2",
+  "max_duration_s": 120.0,
+  "mission_start": {
+    "x": 0.021683733,
+    "y": 0.027083767,
+    "yaw": 0.002089833
+  },
+  "path_updates": [],
+  "policy": {
+    "angular_accel_limit_rad_s2": 0.5,
+    "background_replan_period_s": 0.75,
+    "control_hz": 20.0,
+    "final_yaw_blend_distance_m": 0.45,
+    "final_yaw_blend_max_delta_deg": 59.99999999999999,
+    "final_yaw_position_exit_m": 0.15,
+    "goal_position_tolerance_m": 0.1,
+    "goal_yaw_tolerance_deg": 10.0,
+    "lateral_velocity_enabled": false,
+    "linear_accel_limit_mps2": 0.12,
+    "lookahead_m": 0.45,
+    "max_final_yaw_omega_rad_s": 0.15,
+    "max_forward_mps": 0.2,
+    "max_reverse_mps": 0.2,
+    "max_rotate_omega_rad_s": 0.25,
+    "max_track_omega_rad_s": 0.18,
+    "min_track_forward_mps": 0.2,
+    "odom_header_stale_seconds": 0.5,
+    "odom_receive_stale_seconds": 0.3,
+    "path_stale_seconds": 10.0,
+    "planned_intermediate_stops": 0,
+    "reverse_enter_cross_track_m": 0.1,
+    "reverse_enter_distance_m": 0.35,
+    "reverse_enter_heading_deg": 25.0,
+    "reverse_enter_remaining_path_m": 0.4,
+    "reverse_exit_cross_track_m": 0.15,
+    "reverse_exit_distance_m": 0.45,
+    "reverse_exit_heading_deg": 35.0,
+    "reverse_exit_remaining_path_m": 0.5,
+    "rotate_enter_threshold_deg": 25.0,
+    "rotate_exit_threshold_deg": 10.0,
+    "stall_improvement_m": 0.025,
+    "stall_max_sample_interval_s": 0.25,
+    "stall_min_active_speed_mps": 0.1,
+    "stall_window_active_translation_s": 10.0
+  },
+  "reason": "initial navigation gate timed out: ready=True, planner=True, path_error=",
+  "required_state": {
+    "fsm_id": 501,
+    "fsm_mode": 0
+  },
+  "reviewed_initial_plan": {
+    "path": "/home/jykd/unitree_g1_vibes/telemetry/navigation/dashboard_execution/dashboard_continuous_20260803T074421.182238Z.plan.json",
+    "point_count": 24
+  },
+  "samples": [],
+  "schema_version": 2,
+  "scope": "supervised_continuous_nav2_path",
+  "started_at_utc": "2026-08-03T07:44:21.222796+00:00",
+  "status": "aborted",
+  "topics": {
+    "odom": "/g1/lio/odom",
+    "planner": "/compute_path_to_pose",
+    "ready": "/g1/navigation/planning_ready"
+  }
+}

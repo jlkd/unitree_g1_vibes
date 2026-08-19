@@ -23,7 +23,6 @@ import time
 from pathlib import Path
 
 import numpy as np
-import open3d as o3d
 from typing import Optional, Dict, Any
 import os
 
@@ -251,6 +250,12 @@ class _Viewer:
     """Open3D visualiser that shows both the map *and* the current pose."""
 
     def __init__(self):
+        # Keep Open3D optional for Qt-based consumers.  The passive Qt map
+        # viewer replaces this class before construction and therefore never
+        # loads Open3D's unstable GLFW window backend.
+        import open3d as o3d
+
+        self._o3d = o3d
         self._vis = o3d.visualization.Visualizer()
         self._vis.create_window(window_name="Livox SLAM", width=1280, height=720)
 
@@ -282,7 +287,7 @@ class _Viewer:
         updated = False
 
         if self._latest_pts is not None:
-            self._pcd.points = o3d.utility.Vector3dVector(self._latest_pts)
+            self._pcd.points = self._o3d.utility.Vector3dVector(self._latest_pts)
             self._vis.update_geometry(self._pcd)
             self._latest_pts = None
             updated = True
@@ -315,7 +320,7 @@ class _Viewer:
             size = float(np.linalg.norm(extent)) * 0.03  # 3 % of diagonal
             size = max(0.2, min(size, 2.0))  # clamp to [0.2 m, 2 m]
 
-        self._cam_frame = o3d.geometry.TriangleMesh.create_coordinate_frame(size=size)
+        self._cam_frame = self._o3d.geometry.TriangleMesh.create_coordinate_frame(size=size)
         self._cam_frame.transform(pose)
         self._vis.add_geometry(self._cam_frame, reset_bounding_box=False)
         self._vis.update_geometry(self._cam_frame)
@@ -332,29 +337,19 @@ class _Viewer:
 
 class LiveSLAMDemo(_Livox):
     def __init__(self):
-        # For SDK2 we need a config path; for SDK1 not.
-        # ------------------------------------------------------------------
-        # Construct underlying Livox driver with preset aggregation settings
-        # ------------------------------------------------------------------
-
-        _sdk_kwargs = {}
-
-        # Livox-SDK **2** wrapper supports frame_time/packets arguments
-        if _Livox.__name__ == "Livox2":  # type: ignore[attr-defined]
-            _sdk_kwargs.update(frame_time=_P["frame_time"], frame_packets=_P["frame_packets"])
-
-        try:
-            super().__init__("mid360_config.json", host_ip="192.168.123.222", **_sdk_kwargs)  # type: ignore[arg-type]
-        except TypeError:
-            # legacy SDK1 signature (no args or fewer kwargs)
-            super().__init__()
-
         # Use preset tuned for Livox FOV / scan pattern.
         # Build a default configuration for KISS-ICP (API ≥ 1.2)
         try:
             from kiss_icp.config import load_config  # type: ignore
 
-            cfg = load_config(config_file=None, max_range=_P["max_range"])
+            try:
+                # Supported by some KISS-ICP releases.
+                cfg = load_config(config_file=None, max_range=_P["max_range"])
+            except TypeError:
+                # KISS-ICP 1.3 accepts only config_file; set the range on the
+                # resulting DataConfig instead.
+                cfg = load_config(config_file=None)
+                cfg.data.max_range = _P["max_range"]
         except Exception as e:  # pragma: no cover – extremely old wheels
             print("[KISS-ICP] Could not create config via load_config:", e)
             raise SystemExit(
@@ -372,11 +367,27 @@ class LiveSLAMDemo(_Livox):
         cfg.registration.convergence_criterion = _P["conv_criterion"]
         cfg.registration.max_num_iterations = _P["max_iters"]
 
+        # Finish every callback dependency before starting Livox native
+        # threads.  Point packets can arrive immediately during SDK
+        # construction, so creating these objects after super().__init__
+        # races with handle_points() and produces partially-initialised
+        # failures.
         self._slam = KissICP(cfg)
         self._viewer = _Viewer()
 
         # Down-sample threshold for visualisation
         self._vis_max_points = _P["downsample_limit"]
+
+        # For SDK2 we need a config path; for SDK1 not.
+        _sdk_kwargs = {}
+        if _Livox.__name__ == "Livox2":  # type: ignore[attr-defined]
+            _sdk_kwargs.update(frame_time=_P["frame_time"], frame_packets=_P["frame_packets"])
+
+        try:
+            super().__init__("mid360_config.json", host_ip="192.168.123.222", **_sdk_kwargs)  # type: ignore[arg-type]
+        except TypeError:
+            # legacy SDK1 signature (no args or fewer kwargs)
+            super().__init__()
 
     # ------------------------------------------------------------------
     # Overridden callback – receives each raw frame

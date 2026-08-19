@@ -1099,7 +1099,7 @@ class GeoffWindow(QtCore.QObject):  # type: ignore[misc]  # pylint: disable=too-
 # need the separate `_keyboard_thread`.
 
         self._threads = [
-            threading.Thread(target=_rx_realsense, args=(self._stop_evt,), daemon=True),
+            threading.Thread(target=_rx_realsense, args=(self._stop_evt, iface), daemon=True),
             threading.Thread(target=_run_slam, args=(self._stop_evt,), daemon=True),
             threading.Thread(target=_rx_battery, args=(self._stop_evt, iface), daemon=True),
         ]

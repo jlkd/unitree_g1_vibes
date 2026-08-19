@@ -1,0 +1,3085 @@
+{
+  "allowed_running_modes": [
+    0,
+    1
+  ],
+  "base_frame": "base_footprint",
+  "body_goal_m": {
+    "forward": 0.136051,
+    "left": -0.000554
+  },
+  "ended_at_utc": "2026-07-31T02:54:44.694463+00:00",
+  "final_metrics": {
+    "body_error_x_m": 0.04110026557121541,
+    "body_error_y_m": 0.004333572842467967,
+    "cross_track_m": 0.0020133053578205093,
+    "displacement_m": 0.09479448067504989,
+    "remaining_m": 0.04132809799162564,
+    "yaw_drift_rad": 0.06038841747448309
+  },
+  "final_pose": {
+    "received_at": 6974.463029154,
+    "sequence": 58,
+    "stamp_ns": 1785466483713138580,
+    "x": 0.2317171577072357,
+    "y": 0.050105631723097246,
+    "yaw": -0.11799444228969422,
+    "yaw_deg": -6.760583549199437
+  },
+  "goal_odom": {
+    "x": 0.27304179378838034,
+    "y": 0.04957071456468021,
+    "yaw": -0.05760602481521126,
+    "yaw_deg": -3.300582096437493
+  },
+  "initial_stability": {
+    "endpoint_translation_m": 0.00016790887995067356,
+    "endpoint_yaw_deg": 0.06451618114507288,
+    "endpoint_yaw_rad": 0.0011260197817946072,
+    "window_s": 1.1000222789998588
+  },
+  "interface": "eno2",
+  "max_duration_s": 20.0,
+  "max_pulses": 1,
+  "mode_transition_requested": false,
+  "motion_command_count": 14,
+  "odom_frame": "odom_lio",
+  "odom_topic": "/g1/lio/odom",
+  "omega_commanded": false,
+  "phase_policy": {
+    "continuous_motion_safety_monitoring": true,
+    "diagonal_pulses_allowed": false,
+    "goal_decisions_only_at_settled_endpoints": true,
+    "one_dominant_error_axis_per_pulse": true,
+    "uses_integrated_odom_path_length": false
+  },
+  "pulse_count": 1,
+  "pulses": [
+    {
+      "active_axis": "x",
+      "active_axis_error_m": 0.136051,
+      "active_axis_speed_mps": 0.2,
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "duration_s": 0.6802549999999999,
+      "motion_command_count": 14,
+      "pulse_index": 1,
+      "settled_metrics": {
+        "body_error_x_m": 0.04110026557121541,
+        "body_error_y_m": 0.004333572842467967,
+        "cross_track_m": 0.0020133053578205093,
+        "displacement_m": 0.09479448067504989,
+        "remaining_m": 0.04132809799162564,
+        "yaw_drift_rad": 0.06038841747448309
+      },
+      "settled_pose": {
+        "received_at": 6974.463029154,
+        "sequence": 58,
+        "stamp_ns": 1785466483713138580,
+        "x": 0.2317171577072357,
+        "y": 0.050105631723097246,
+        "yaw": -0.11799444228969422,
+        "yaw_deg": -6.760583549199437
+      },
+      "settled_progress_m": 0.09472402994836655,
+      "stability": {
+        "endpoint_translation_m": 0.01668682756898207,
+        "endpoint_yaw_deg": 1.517627203849956,
+        "endpoint_yaw_rad": 0.026487591525016896,
+        "window_s": 1.0999813280004673
+      },
+      "started_from_metrics": {
+        "body_error_x_m": 0.136051,
+        "body_error_y_m": -0.0005539999999999937,
+        "cross_track_m": 0.0,
+        "displacement_m": 0.0,
+        "remaining_m": 0.1360521279399922,
+        "yaw_drift_rad": 0.0
+      },
+      "started_from_pose": {
+        "received_at": 6970.806505343,
+        "sequence": 22,
+        "stamp_ns": 1785466480113080024,
+        "x": 0.1372483669587753,
+        "y": 0.057956818956631406,
+        "yaw": -0.05760602481521126,
+        "yaw_deg": -3.300582096437493
+      }
+    }
+  ],
+  "reason": "goal tolerance satisfied at a settled endpoint",
+  "required_start_state": {
+    "fsm_id": 501,
+    "fsm_mode": 0
+  },
+  "samples": [
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.12764131699987047,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6968.806463677,
+        "sequence": 2,
+        "stamp_ns": 1785466478112924814,
+        "x": 0.13556369490141112,
+        "y": 0.05620725436012415,
+        "yaw": -0.0569277356924973,
+        "yaw_deg": -3.2617189924163523
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.17740755099930539,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6968.806463677,
+        "sequence": 2,
+        "stamp_ns": 1785466478112924814,
+        "x": 0.13556369490141112,
+        "y": 0.05620725436012415,
+        "yaw": -0.0569277356924973,
+        "yaw_deg": -3.2617189924163523
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.2276945039993734,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6968.906515987,
+        "sequence": 3,
+        "stamp_ns": 1785466478212812185,
+        "x": 0.13648878267270464,
+        "y": 0.057685713469552646,
+        "yaw": -0.05686615304870082,
+        "yaw_deg": -3.258190566835556
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.27740815299966926,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6968.906515987,
+        "sequence": 3,
+        "stamp_ns": 1785466478212812185,
+        "x": 0.13648878267270464,
+        "y": 0.057685713469552646,
+        "yaw": -0.05686615304870082,
+        "yaw_deg": -3.258190566835556
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.32775887199932185,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.006573653,
+        "sequence": 4,
+        "stamp_ns": 1785466478313573360,
+        "x": 0.13753660332657935,
+        "y": 0.057527538775404716,
+        "yaw": -0.056810759803092005,
+        "yaw_deg": -3.2550167676486397
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.37741798699971696,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.006573653,
+        "sequence": 4,
+        "stamp_ns": 1785466478313573360,
+        "x": 0.13753660332657935,
+        "y": 0.057527538775404716,
+        "yaw": -0.056810759803092005,
+        "yaw_deg": -3.2550167676486397
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.427883336999912,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.106692596,
+        "sequence": 5,
+        "stamp_ns": 1785466478412934303,
+        "x": 0.1366349616708906,
+        "y": 0.05866633209899219,
+        "yaw": -0.05677151325511428,
+        "yaw_deg": -3.252768106089058
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.47738159299933614,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.106692596,
+        "sequence": 5,
+        "stamp_ns": 1785466478412934303,
+        "x": 0.1366349616708906,
+        "y": 0.05866633209899219,
+        "yaw": -0.05677151325511428,
+        "yaw_deg": -3.252768106089058
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.527993812999739,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.206809966,
+        "sequence": 6,
+        "stamp_ns": 1785466478513108730,
+        "x": 0.1360829118982203,
+        "y": 0.05877001389641336,
+        "yaw": -0.05667792675361273,
+        "yaw_deg": -3.247405994533625
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.5774264359997687,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.206809966,
+        "sequence": 6,
+        "stamp_ns": 1785466478513108730,
+        "x": 0.1360829118982203,
+        "y": 0.05877001389641336,
+        "yaw": -0.05667792675361273,
+        "yaw_deg": -3.247405994533625
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.6287450119998539,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.306965246,
+        "sequence": 7,
+        "stamp_ns": 1785466478613096952,
+        "x": 0.13589511405566906,
+        "y": 0.05781050081328666,
+        "yaw": -0.057473165602279164,
+        "yaw_deg": -3.292969824267054
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.6774268249992019,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.306965246,
+        "sequence": 7,
+        "stamp_ns": 1785466478613096952,
+        "x": 0.13589511405566906,
+        "y": 0.05781050081328666,
+        "yaw": -0.057473165602279164,
+        "yaw_deg": -3.292969824267054
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.7277101569998194,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.406530252,
+        "sequence": 8,
+        "stamp_ns": 1785466478712964296,
+        "x": 0.13667728395052373,
+        "y": 0.05753356466163816,
+        "yaw": -0.057009119294338356,
+        "yaw_deg": -3.2663819293234178
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.7774018969994358,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.406530252,
+        "sequence": 8,
+        "stamp_ns": 1785466478712964296,
+        "x": 0.13667728395052373,
+        "y": 0.05753356466163816,
+        "yaw": -0.057009119294338356,
+        "yaw_deg": -3.2663819293234178
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.8278166410000267,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.506522256,
+        "sequence": 9,
+        "stamp_ns": 1785466478813003778,
+        "x": 0.13648825680859644,
+        "y": 0.05630546753450971,
+        "yaw": -0.056771563192958625,
+        "yaw_deg": -3.2527709673167773
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.8773987349995878,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.506522256,
+        "sequence": 9,
+        "stamp_ns": 1785466478813003778,
+        "x": 0.13648825680859644,
+        "y": 0.05630546753450971,
+        "yaw": -0.056771563192958625,
+        "yaw_deg": -3.2527709673167773
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.9279420779994325,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.606536217,
+        "sequence": 10,
+        "stamp_ns": 1785466478912890672,
+        "x": 0.13758328810886844,
+        "y": 0.0567228623589069,
+        "yaw": -0.05730018573314011,
+        "yaw_deg": -3.283058807824661
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 0.977402959999381,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.606536217,
+        "sequence": 10,
+        "stamp_ns": 1785466478912890672,
+        "x": 0.13758328810886844,
+        "y": 0.0567228623589069,
+        "yaw": -0.05730018573314011,
+        "yaw_deg": -3.283058807824661
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.0276628089995938,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.706487084,
+        "sequence": 11,
+        "stamp_ns": 1785466479012538671,
+        "x": 0.1372123675131856,
+        "y": 0.05812082332207186,
+        "yaw": -0.056480005033416665,
+        "yaw_deg": -3.236065915292421
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.077397813999596,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.706487084,
+        "sequence": 11,
+        "stamp_ns": 1785466479012538671,
+        "x": 0.1372123675131856,
+        "y": 0.05812082332207186,
+        "yaw": -0.056480005033416665,
+        "yaw_deg": -3.236065915292421
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.1280149469994285,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.806831619,
+        "sequence": 12,
+        "stamp_ns": 1785466479113000154,
+        "x": 0.1372544016225433,
+        "y": 0.05758549712085166,
+        "yaw": -0.05578707439956949,
+        "yaw_deg": -3.1963639144776526
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.1775551219998306,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.806831619,
+        "sequence": 12,
+        "stamp_ns": 1785466479113000154,
+        "x": 0.1372544016225433,
+        "y": 0.05758549712085166,
+        "yaw": -0.05578707439956949,
+        "yaw_deg": -3.1963639144776526
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.2278686319996268,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.90669108,
+        "sequence": 13,
+        "stamp_ns": 1785466479213147163,
+        "x": 0.13678085857567282,
+        "y": 0.058354827862677566,
+        "yaw": -0.05695655249210526,
+        "yaw_deg": -3.2633700734129625
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.2774131549995218,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6969.90669108,
+        "sequence": 13,
+        "stamp_ns": 1785466479213147163,
+        "x": 0.13678085857567282,
+        "y": 0.058354827862677566,
+        "yaw": -0.05695655249210526,
+        "yaw_deg": -3.2633700734129625
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.3277338979996784,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.006552212,
+        "sequence": 14,
+        "stamp_ns": 1785466479313292980,
+        "x": 0.13676356380706933,
+        "y": 0.0571662585711679,
+        "yaw": -0.05678279376112588,
+        "yaw_deg": -3.253414431474295
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.377457854999193,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.006552212,
+        "sequence": 14,
+        "stamp_ns": 1785466479313292980,
+        "x": 0.13676356380706933,
+        "y": 0.0571662585711679,
+        "yaw": -0.05678279376112588,
+        "yaw_deg": -3.253414431474295
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.4277480389991979,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.106566203,
+        "sequence": 15,
+        "stamp_ns": 1785466479412892341,
+        "x": 0.13671132985781598,
+        "y": 0.056825427172579684,
+        "yaw": -0.057037631278700124,
+        "yaw_deg": -3.26801554569289
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.4774172269999326,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.106566203,
+        "sequence": 15,
+        "stamp_ns": 1785466479412892341,
+        "x": 0.13671132985781598,
+        "y": 0.056825427172579684,
+        "yaw": -0.057037631278700124,
+        "yaw_deg": -3.26801554569289
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.5278441339996789,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.206660461,
+        "sequence": 16,
+        "stamp_ns": 1785466479512887001,
+        "x": 0.13673932432788513,
+        "y": 0.0578443278916326,
+        "yaw": -0.056862501149983286,
+        "yaw_deg": -3.2579813284518324
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.5774123959999997,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.206660461,
+        "sequence": 16,
+        "stamp_ns": 1785466479512887001,
+        "x": 0.13673932432788513,
+        "y": 0.0578443278916326,
+        "yaw": -0.056862501149983286,
+        "yaw_deg": -3.2579813284518324
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.6277404809998188,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.306557534,
+        "sequence": 17,
+        "stamp_ns": 1785466479613193035,
+        "x": 0.1361675579737803,
+        "y": 0.05757320804404775,
+        "yaw": -0.0571431171134321,
+        "yaw_deg": -3.2740594388214466
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.6774114019999615,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.306557534,
+        "sequence": 17,
+        "stamp_ns": 1785466479613193035,
+        "x": 0.1361675579737803,
+        "y": 0.05757320804404775,
+        "yaw": -0.0571431171134321,
+        "yaw_deg": -3.2740594388214466
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.7276946789997965,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.406516658,
+        "sequence": 18,
+        "stamp_ns": 1785466479712941169,
+        "x": 0.13563741121580092,
+        "y": 0.05842059867347163,
+        "yaw": -0.05698474246916015,
+        "yaw_deg": -3.2649852401227784
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.777550240999517,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.406516658,
+        "sequence": 18,
+        "stamp_ns": 1785466479712941169,
+        "x": 0.13563741121580092,
+        "y": 0.05842059867347163,
+        "yaw": -0.05698474246916015,
+        "yaw_deg": -3.2649852401227784
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.8276842279992707,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.506505747,
+        "sequence": 19,
+        "stamp_ns": 1785466479813184499,
+        "x": 0.13578220312191822,
+        "y": 0.05783252990090593,
+        "yaw": -0.05708842627427521,
+        "yaw_deg": -3.270925884559728
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.8774175700000342,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.506505747,
+        "sequence": 19,
+        "stamp_ns": 1785466479813184499,
+        "x": 0.13578220312191822,
+        "y": 0.05783252990090593,
+        "yaw": -0.05708842627427521,
+        "yaw_deg": -3.270925884559728
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.9277391870000429,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.606558974,
+        "sequence": 20,
+        "stamp_ns": 1785466479913284063,
+        "x": 0.13607515370850745,
+        "y": 0.05708509242993594,
+        "yaw": -0.05677421634392978,
+        "yaw_deg": -3.2529229816698355
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 1.9774043429997619,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.606558974,
+        "sequence": 20,
+        "stamp_ns": 1785466479913284063,
+        "x": 0.13607515370850745,
+        "y": 0.05708509242993594,
+        "yaw": -0.05677421634392978,
+        "yaw_deg": -3.2529229816698355
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.027729516999898,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.70654512,
+        "sequence": 21,
+        "stamp_ns": 1785466480012859821,
+        "x": 0.13663525927148634,
+        "y": 0.057641491397729144,
+        "yaw": -0.056346304380829056,
+        "yaw_deg": -3.228405432181006
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.077401489999829,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.70654512,
+        "sequence": 21,
+        "stamp_ns": 1785466480012859821,
+        "x": 0.13663525927148634,
+        "y": 0.057641491397729144,
+        "yaw": -0.056346304380829056,
+        "yaw_deg": -3.228405432181006
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.1276850879994527,
+      "metrics": null,
+      "phase": "initial_settle",
+      "pose": {
+        "received_at": 6970.806505343,
+        "sequence": 22,
+        "stamp_ns": 1785466480113080024,
+        "x": 0.1372483669587753,
+        "y": 0.057956818956631406,
+        "yaw": -0.05760602481521126,
+        "yaw_deg": -3.300582096437493
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.1276850879994527,
+      "metrics": null,
+      "phase": "initial_settle_evaluation",
+      "pose": {
+        "received_at": 6970.806505343,
+        "sequence": 22,
+        "stamp_ns": 1785466480113080024,
+        "x": 0.1372483669587753,
+        "y": 0.057956818956631406,
+        "yaw": -0.05760602481521126,
+        "yaw_deg": -3.300582096437493
+      },
+      "pulse_index": 0
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.1286966559991924,
+      "metrics": {
+        "body_error_x_m": 0.136051,
+        "body_error_y_m": -0.0005539999999999937,
+        "cross_track_m": 0.0,
+        "displacement_m": 0.0,
+        "remaining_m": 0.1360521279399922,
+        "yaw_drift_rad": 0.0
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6970.806505343,
+        "sequence": 22,
+        "stamp_ns": 1785466480113080024,
+        "x": 0.1372483669587753,
+        "y": 0.057956818956631406,
+        "yaw": -0.05760602481521126,
+        "yaw_deg": -3.300582096437493
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.1790434009999444,
+      "metrics": {
+        "body_error_x_m": 0.1360348616502077,
+        "body_error_y_m": -0.0005987211555301764,
+        "cross_track_m": 4.121794580859351e-05,
+        "displacement_m": 4.419819675892665e-05,
+        "remaining_m": 0.13603617919955424,
+        "yaw_drift_rad": 0.0006322174540502878
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6970.857866924,
+        "sequence": 23,
+        "stamp_ns": 1785466480212955474,
+        "x": 0.13726175097630297,
+        "y": 0.05791469593832123,
+        "yaw": -0.056973807361161,
+        "yaw_deg": -3.264358704585907
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.228783793999355,
+      "metrics": {
+        "body_error_x_m": 0.1360348616502077,
+        "body_error_y_m": -0.0005987211555301764,
+        "cross_track_m": 4.121794580859351e-05,
+        "displacement_m": 4.419819675892665e-05,
+        "remaining_m": 0.13603617919955424,
+        "yaw_drift_rad": 0.0006322174540502878
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6970.857866924,
+        "sequence": 23,
+        "stamp_ns": 1785466480212955474,
+        "x": 0.13726175097630297,
+        "y": 0.05791469593832123,
+        "yaw": -0.056973807361161,
+        "yaw_deg": -3.264358704585907
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.279047831999378,
+      "metrics": {
+        "body_error_x_m": 0.13637647687304025,
+        "body_error_y_m": -0.0007729652141346497,
+        "cross_track_m": 9.748226675049181e-05,
+        "displacement_m": 0.0003407463190466189,
+        "remaining_m": 0.13637866739166044,
+        "yaw_drift_rad": 0.0008810460374983897
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6970.957873266,
+        "sequence": 24,
+        "stamp_ns": 1785466480313109636,
+        "x": 0.13692849189086156,
+        "y": 0.058074241249536154,
+        "yaw": -0.056724978777712945,
+        "yaw_deg": -3.250101876932115
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.3287989049995304,
+      "metrics": {
+        "body_error_x_m": 0.13637647687304025,
+        "body_error_y_m": -0.0007729652141346497,
+        "cross_track_m": 9.748226675049181e-05,
+        "displacement_m": 0.0003407463190466189,
+        "remaining_m": 0.13637866739166044,
+        "yaw_drift_rad": 0.0008810460374983897
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6970.957873266,
+        "sequence": 24,
+        "stamp_ns": 1785466480313109636,
+        "x": 0.13692849189086156,
+        "y": 0.058074241249536154,
+        "yaw": -0.056724978777712945,
+        "yaw_deg": -3.250101876932115
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.380269037999824,
+      "metrics": {
+        "body_error_x_m": 0.13697188257076534,
+        "body_error_y_m": -0.00200634402209471,
+        "cross_track_m": 0.0012861945160484868,
+        "displacement_m": 0.0015862664323888498,
+        "remaining_m": 0.13698657609895407,
+        "yaw_drift_rad": 0.0011854866747742498
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.059087552,
+        "sequence": 25,
+        "stamp_ns": 1785466480412906646,
+        "x": 0.1364010020835256,
+        "y": 0.05929779396113996,
+        "yaw": -0.05642053814043695,
+        "yaw_deg": -3.2326587133039273
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.4288008589992387,
+      "metrics": {
+        "body_error_x_m": 0.13697188257076534,
+        "body_error_y_m": -0.00200634402209471,
+        "cross_track_m": 0.0012861945160484868,
+        "displacement_m": 0.0015862664323888498,
+        "remaining_m": 0.13698657609895407,
+        "yaw_drift_rad": 0.0011854866747742498
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.059087552,
+        "sequence": 25,
+        "stamp_ns": 1785466480412906646,
+        "x": 0.1364010020835256,
+        "y": 0.05929779396113996,
+        "yaw": -0.05642053814043695,
+        "yaw_deg": -3.2326587133039273
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.4791744699996343,
+      "metrics": {
+        "body_error_x_m": 0.1365668652355573,
+        "body_error_y_m": -0.00043401241840570516,
+        "cross_track_m": 0.00021891476100987308,
+        "displacement_m": 0.000559828336863543,
+        "remaining_m": 0.1365675548841898,
+        "yaw_drift_rad": 0.0007090092861141706
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.157991748,
+        "sequence": 26,
+        "stamp_ns": 1785466480513152360,
+        "x": 0.1367206015490456,
+        "y": 0.057770079996989174,
+        "yaw": -0.05689701552909724,
+        "yaw_deg": -3.2599588567075766
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.5288090019994343,
+      "metrics": {
+        "body_error_x_m": 0.1365668652355573,
+        "body_error_y_m": -0.00043401241840570516,
+        "cross_track_m": 0.00021891476100987308,
+        "displacement_m": 0.000559828336863543,
+        "remaining_m": 0.1365675548841898,
+        "yaw_drift_rad": 0.0007090092861141706
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.157991748,
+        "sequence": 26,
+        "stamp_ns": 1785466480513152360,
+        "x": 0.1367206015490456,
+        "y": 0.057770079996989174,
+        "yaw": -0.05689701552909724,
+        "yaw_deg": -3.2599588567075766
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.5791108799994618,
+      "metrics": {
+        "body_error_x_m": 0.13647106428399208,
+        "body_error_y_m": -0.0005076138271646914,
+        "cross_track_m": 0.00015052850354460706,
+        "displacement_m": 0.00044596935797971195,
+        "remaining_m": 0.13647200833358844,
+        "yaw_drift_rad": 0.0007505733773180978
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.257928662,
+        "sequence": 27,
+        "stamp_ns": 1785466480612982034,
+        "x": 0.1368200894077607,
+        "y": 0.05783245253208775,
+        "yaw": -0.05685545143789313,
+        "yaw_deg": -3.257577409702284
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.6288568350000787,
+      "metrics": {
+        "body_error_x_m": 0.13647106428399208,
+        "body_error_y_m": -0.0005076138271646914,
+        "cross_track_m": 0.00015052850354460706,
+        "displacement_m": 0.00044596935797971195,
+        "remaining_m": 0.13647200833358844,
+        "yaw_drift_rad": 0.0007505733773180978
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.257928662,
+        "sequence": 27,
+        "stamp_ns": 1785466480612982034,
+        "x": 0.1368200894077607,
+        "y": 0.05783245253208775,
+        "yaw": -0.05685545143789313,
+        "yaw_deg": -3.257577409702284
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.6790828059993146,
+      "metrics": {
+        "body_error_x_m": 0.13648980943516112,
+        "body_error_y_m": -0.00018680183064692137,
+        "cross_track_m": 0.0005164056414920142,
+        "displacement_m": 0.0006763855029134452,
+        "remaining_m": 0.1364899372648787,
+        "yaw_drift_rad": 0.0010801124514245863
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.357905058,
+        "sequence": 28,
+        "stamp_ns": 1785466480712676763,
+        "x": 0.13678053449146213,
+        "y": 0.05746832112543954,
+        "yaw": -0.05652591236378669,
+        "yaw_deg": -3.2386962115713365
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.7287926099998003,
+      "metrics": {
+        "body_error_x_m": 0.13648980943516112,
+        "body_error_y_m": -0.00018680183064692137,
+        "cross_track_m": 0.0005164056414920142,
+        "displacement_m": 0.0006763855029134452,
+        "remaining_m": 0.1364899372648787,
+        "yaw_drift_rad": 0.0010801124514245863
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.357905058,
+        "sequence": 28,
+        "stamp_ns": 1785466480712676763,
+        "x": 0.13678053449146213,
+        "y": 0.05746832112543954,
+        "yaw": -0.05652591236378669,
+        "yaw_deg": -3.2386962115713365
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.2,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.7791045730000405,
+      "metrics": {
+        "body_error_x_m": 0.1356116455881879,
+        "body_error_y_m": -0.0003377391718934232,
+        "cross_track_m": 0.00021829725937938524,
+        "displacement_m": 0.0004913885787305842,
+        "remaining_m": 0.13561206615520802,
+        "yaw_drift_rad": 2.8222167507419016e-05
+      },
+      "phase": "motion_pulse",
+      "pose": {
+        "received_at": 6971.45792475,
+        "sequence": 29,
+        "stamp_ns": 1785466480812851905,
+        "x": 0.13767431173282188,
+        "y": 0.05771180102918677,
+        "yaw": -0.05757780264770363,
+        "yaw_deg": -3.298965085350595
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.9338521049994597,
+      "metrics": {
+        "body_error_x_m": 0.1356116455881879,
+        "body_error_y_m": -0.0003377391718934232,
+        "cross_track_m": 0.00021829725937938524,
+        "displacement_m": 0.0004913885787305842,
+        "remaining_m": 0.13561206615520802,
+        "yaw_drift_rad": 2.8222167507419016e-05
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.45792475,
+        "sequence": 29,
+        "stamp_ns": 1785466480812851905,
+        "x": 0.13767431173282188,
+        "y": 0.05771180102918677,
+        "yaw": -0.05757780264770363,
+        "yaw_deg": -3.298965085350595
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 2.984198529999958,
+      "metrics": {
+        "body_error_x_m": 0.13582251833943318,
+        "body_error_y_m": -0.0004909809386183335,
+        "cross_track_m": 0.00010326802457133554,
+        "displacement_m": 0.0002509902061177414,
+        "remaining_m": 0.13582340575301352,
+        "yaw_drift_rad": 0.0003031867988232406
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.663023295,
+        "sequence": 30,
+        "stamp_ns": 1785466480912740230,
+        "x": 0.13747032808904897,
+        "y": 0.057839646689372214,
+        "yaw": -0.05730283801638786,
+        "yaw_deg": -3.2832107724608304
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.0339279259997056,
+      "metrics": {
+        "body_error_x_m": 0.13582251833943318,
+        "body_error_y_m": -0.0004909809386183335,
+        "cross_track_m": 0.00010326802457133554,
+        "displacement_m": 0.0002509902061177414,
+        "remaining_m": 0.13582340575301352,
+        "yaw_drift_rad": 0.0003031867988232406
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.663023295,
+        "sequence": 30,
+        "stamp_ns": 1785466480912740230,
+        "x": 0.13747032808904897,
+        "y": 0.057839646689372214,
+        "yaw": -0.05730283801638786,
+        "yaw_deg": -3.2832107724608304
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.084241775999544,
+      "metrics": {
+        "body_error_x_m": 0.1350609557287831,
+        "body_error_y_m": -0.004938074840870093,
+        "cross_track_m": 0.004510705507164467,
+        "displacement_m": 0.0046151356496738315,
+        "remaining_m": 0.13515119809127238,
+        "yaw_drift_rad": 0.0009078876195482977
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.763058635,
+        "sequence": 31,
+        "stamp_ns": 1785466481012906074,
+        "x": 0.13850076943086173,
+        "y": 0.06239877405689999,
+        "yaw": -0.058513912434759494,
+        "yaw_deg": -3.352600225309786
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.1339163469992855,
+      "metrics": {
+        "body_error_x_m": 0.1350609557287831,
+        "body_error_y_m": -0.004938074840870093,
+        "cross_track_m": 0.004510705507164467,
+        "displacement_m": 0.0046151356496738315,
+        "remaining_m": 0.13515119809127238,
+        "yaw_drift_rad": 0.0009078876195482977
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.763058635,
+        "sequence": 31,
+        "stamp_ns": 1785466481012906074,
+        "x": 0.13850076943086173,
+        "y": 0.06239877405689999,
+        "yaw": -0.058513912434759494,
+        "yaw_deg": -3.352600225309786
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.184251955000036,
+      "metrics": {
+        "body_error_x_m": 0.13257571642974608,
+        "body_error_y_m": -0.0029714224936817028,
+        "cross_track_m": 0.004385981713504044,
+        "displacement_m": 0.005621099537374608,
+        "remaining_m": 0.13260901152823815,
+        "yaw_drift_rad": 0.014743280013504556
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.863071016,
+        "sequence": 32,
+        "stamp_ns": 1785466481113024473,
+        "x": 0.14102769750089328,
+        "y": 0.062117758833929226,
+        "yaw": -0.07234930482871564,
+        "yaw_deg": -4.145309817390873
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.2339204939999036,
+      "metrics": {
+        "body_error_x_m": 0.13257571642974608,
+        "body_error_y_m": -0.0029714224936817028,
+        "cross_track_m": 0.004385981713504044,
+        "displacement_m": 0.005621099537374608,
+        "remaining_m": 0.13260901152823815,
+        "yaw_drift_rad": 0.014743280013504556
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.863071016,
+        "sequence": 32,
+        "stamp_ns": 1785466481113024473,
+        "x": 0.14102769750089328,
+        "y": 0.062117758833929226,
+        "yaw": -0.07234930482871564,
+        "yaw_deg": -4.145309817390873
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.284234920999552,
+      "metrics": {
+        "body_error_x_m": 0.1222409842837348,
+        "body_error_y_m": 0.005611322288085786,
+        "cross_track_m": 0.005445618163028122,
+        "displacement_m": 0.014838985937427893,
+        "remaining_m": 0.12236970693957334,
+        "yaw_drift_rad": 0.005427491083207059
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.963052607,
+        "sequence": 33,
+        "stamp_ns": 1785466481213053941,
+        "x": 0.1506901073259792,
+        "y": 0.05167071367976374,
+        "yaw": -0.06303351589841853,
+        "yaw_deg": -3.6115544288501575
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.3339248469992526,
+      "metrics": {
+        "body_error_x_m": 0.1222409842837348,
+        "body_error_y_m": 0.005611322288085786,
+        "cross_track_m": 0.005445618163028122,
+        "displacement_m": 0.014838985937427893,
+        "remaining_m": 0.12236970693957334,
+        "yaw_drift_rad": 0.005427491083207059
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6971.963052607,
+        "sequence": 33,
+        "stamp_ns": 1785466481213053941,
+        "x": 0.1506901073259792,
+        "y": 0.05167071367976374,
+        "yaw": -0.06303351589841853,
+        "yaw_deg": -3.6115544288501575
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.384236764999514,
+      "metrics": {
+        "body_error_x_m": 0.10949155883020353,
+        "body_error_y_m": 0.02618688951234922,
+        "cross_track_m": 0.026339487652864157,
+        "displacement_m": 0.03743231888092002,
+        "remaining_m": 0.11257954804226168,
+        "yaw_drift_rad": 0.002678049334440491
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.06305628,
+        "sequence": 34,
+        "stamp_ns": 1785466481313076019,
+        "x": 0.16217143377829643,
+        "y": 0.030027994471655935,
+        "yaw": -0.060284074149651756,
+        "yaw_deg": -3.4540230206287528
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.4339363899998716,
+      "metrics": {
+        "body_error_x_m": 0.10949155883020353,
+        "body_error_y_m": 0.02618688951234922,
+        "cross_track_m": 0.026339487652864157,
+        "displacement_m": 0.03743231888092002,
+        "remaining_m": 0.11257954804226168,
+        "yaw_drift_rad": 0.002678049334440491
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.06305628,
+        "sequence": 34,
+        "stamp_ns": 1785466481313076019,
+        "x": 0.16217143377829643,
+        "y": 0.030027994471655935,
+        "yaw": -0.060284074149651756,
+        "yaw_deg": -3.4540230206287528
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.4842464839994136,
+      "metrics": {
+        "body_error_x_m": 0.09046475727176959,
+        "body_error_y_m": 0.055917928345322665,
+        "cross_track_m": 0.05741600796034125,
+        "displacement_m": 0.07390333185610655,
+        "remaining_m": 0.10635171375522272,
+        "yaw_drift_rad": 0.012574240819791527
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.16306626,
+        "sequence": 35,
+        "stamp_ns": 1785466481413126707,
+        "x": 0.18015151291685266,
+        "y": -0.002218113750715456,
+        "yaw": -0.04503178399541972,
+        "yaw_deg": -2.5801311668823175
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.5339317309999387,
+      "metrics": {
+        "body_error_x_m": 0.09046475727176959,
+        "body_error_y_m": 0.055917928345322665,
+        "cross_track_m": 0.05741600796034125,
+        "displacement_m": 0.07390333185610655,
+        "remaining_m": 0.10635171375522272,
+        "yaw_drift_rad": 0.012574240819791527
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.16306626,
+        "sequence": 35,
+        "stamp_ns": 1785466481413126707,
+        "x": 0.18015151291685266,
+        "y": -0.002218113750715456,
+        "yaw": -0.04503178399541972,
+        "yaw_deg": -2.5801311668823175
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.5843784029993913,
+      "metrics": {
+        "body_error_x_m": 0.07284929985281614,
+        "body_error_y_m": 0.08707281118533455,
+        "cross_track_m": 0.08841225407040709,
+        "displacement_m": 0.10963677718870955,
+        "remaining_m": 0.11352838824171883,
+        "yaw_drift_rad": 0.014522199281540082
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.263196474,
+        "sequence": 36,
+        "stamp_ns": 1785466481513245105,
+        "x": 0.19650982616028773,
+        "y": -0.03428364052636457,
+        "yaw": -0.04308382553367139,
+        "yaw_deg": -2.4685213683573424
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.6339256809997096,
+      "metrics": {
+        "body_error_x_m": 0.07284929985281614,
+        "body_error_y_m": 0.08707281118533455,
+        "cross_track_m": 0.08841225407040709,
+        "displacement_m": 0.10963677718870955,
+        "remaining_m": 0.11352838824171883,
+        "yaw_drift_rad": 0.014522199281540082
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.263196474,
+        "sequence": 36,
+        "stamp_ns": 1785466481513245105,
+        "x": 0.19650982616028773,
+        "y": -0.03428364052636457,
+        "yaw": -0.04308382553367139,
+        "yaw_deg": -2.4685213683573424
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.6842375759997594,
+      "metrics": {
+        "body_error_x_m": 0.05670824781722494,
+        "body_error_y_m": 0.1035719594386762,
+        "cross_track_m": 0.10424756746574783,
+        "displacement_m": 0.1317695499324656,
+        "remaining_m": 0.11808038004878958,
+        "yaw_drift_rad": 0.007974585687467783
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.363057619,
+        "sequence": 37,
+        "stamp_ns": 1785466481612931251,
+        "x": 0.21126506049861388,
+        "y": -0.05106035109852165,
+        "yaw": -0.04963143912774356,
+        "yaw_deg": -2.8436719931801617
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.733923533000052,
+      "metrics": {
+        "body_error_x_m": 0.05670824781722494,
+        "body_error_y_m": 0.1035719594386762,
+        "cross_track_m": 0.10424756746574783,
+        "displacement_m": 0.1317695499324656,
+        "remaining_m": 0.11808038004878958,
+        "yaw_drift_rad": 0.007974585687467783
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.363057619,
+        "sequence": 37,
+        "stamp_ns": 1785466481612931251,
+        "x": 0.21126506049861388,
+        "y": -0.05106035109852165,
+        "yaw": -0.04963143912774356,
+        "yaw_deg": -2.8436719931801617
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.7842230969999946,
+      "metrics": {
+        "body_error_x_m": 0.046628015933995806,
+        "body_error_y_m": 0.10791943151082597,
+        "cross_track_m": 0.10837904899201059,
+        "displacement_m": 0.14119753261064358,
+        "remaining_m": 0.11756179467650545,
+        "yaw_drift_rad": 0.005900379362711927
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.46304575,
+        "sequence": 38,
+        "stamp_ns": 1785466481713119029,
+        "x": 0.22089853551278144,
+        "y": -0.055794631654866804,
+        "yaw": -0.05170564545249951,
+        "yaw_deg": -2.9625152614280195
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.8339048319994617,
+      "metrics": {
+        "body_error_x_m": 0.046628015933995806,
+        "body_error_y_m": 0.10791943151082597,
+        "cross_track_m": 0.10837904899201059,
+        "displacement_m": 0.14119753261064358,
+        "remaining_m": 0.11756179467650545,
+        "yaw_drift_rad": 0.005900379362711927
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.46304575,
+        "sequence": 38,
+        "stamp_ns": 1785466481713119029,
+        "x": 0.22089853551278144,
+        "y": -0.055794631654866804,
+        "yaw": -0.05170564545249951,
+        "yaw_deg": -2.9625152614280195
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.8842064749997007,
+      "metrics": {
+        "body_error_x_m": 0.03811810966242575,
+        "body_error_y_m": 0.09950783910051768,
+        "cross_track_m": 0.09977079699662386,
+        "displacement_m": 0.14029124560861084,
+        "remaining_m": 0.10655890543118032,
+        "yaw_drift_rad": 0.002889840947387423
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.563029774,
+        "sequence": 39,
+        "stamp_ns": 1785466481813121318,
+        "x": 0.2295387571946516,
+        "y": -0.04770356843867032,
+        "yaw": -0.05471618386782392,
+        "yaw_deg": -3.1350064066881114
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.9339025529998253,
+      "metrics": {
+        "body_error_x_m": 0.03811810966242575,
+        "body_error_y_m": 0.09950783910051768,
+        "cross_track_m": 0.09977079699662386,
+        "displacement_m": 0.14029124560861084,
+        "remaining_m": 0.10655890543118032,
+        "yaw_drift_rad": 0.002889840947387423
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.563029774,
+        "sequence": 39,
+        "stamp_ns": 1785466481813121318,
+        "x": 0.2295387571946516,
+        "y": -0.04770356843867032,
+        "yaw": -0.05471618386782392,
+        "yaw_deg": -3.1350064066881114
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 3.984219455999664,
+      "metrics": {
+        "body_error_x_m": 0.027392845254907722,
+        "body_error_y_m": 0.07663030246332418,
+        "cross_track_m": 0.07667505913890235,
+        "displacement_m": 0.1330909461945509,
+        "remaining_m": 0.08137918177752752,
+        "yaw_drift_rad": 0.00243434604563042
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.663040535,
+        "sequence": 40,
+        "stamp_ns": 1785466481912920236,
+        "x": 0.2411001591853144,
+        "y": -0.02527782052896132,
+        "yaw": -0.06004037086084149,
+        "yaw_deg": -3.440059850726467
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.033914521999577,
+      "metrics": {
+        "body_error_x_m": 0.027392845254907722,
+        "body_error_y_m": 0.07663030246332418,
+        "cross_track_m": 0.07667505913890235,
+        "displacement_m": 0.1330909461945509,
+        "remaining_m": 0.08137918177752752,
+        "yaw_drift_rad": 0.00243434604563042
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.663040535,
+        "sequence": 40,
+        "stamp_ns": 1785466481912920236,
+        "x": 0.2411001591853144,
+        "y": -0.02527782052896132,
+        "yaw": -0.06004037086084149,
+        "yaw_deg": -3.440059850726467
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.084202080999603,
+      "metrics": {
+        "body_error_x_m": 0.01596393448974027,
+        "body_error_y_m": 0.04611010470861893,
+        "cross_track_m": 0.04602957599158498,
+        "displacement_m": 0.12839210987806746,
+        "remaining_m": 0.04879537847616843,
+        "yaw_drift_rad": 0.009080192710198887
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.763023909,
+        "sequence": 41,
+        "stamp_ns": 1785466482012935161,
+        "x": 0.2540407124330944,
+        "y": 0.004626884421240877,
+        "yaw": -0.06668621752540993,
+        "yaw_deg": -3.8208388158973334
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.133912754999983,
+      "metrics": {
+        "body_error_x_m": 0.01596393448974027,
+        "body_error_y_m": 0.04611010470861893,
+        "cross_track_m": 0.04602957599158498,
+        "displacement_m": 0.12839210987806746,
+        "remaining_m": 0.04879537847616843,
+        "yaw_drift_rad": 0.009080192710198887
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.763023909,
+        "sequence": 41,
+        "stamp_ns": 1785466482012935161,
+        "x": 0.2540407124330944,
+        "y": 0.004626884421240877,
+        "yaw": -0.06668621752540993,
+        "yaw_deg": -3.8208388158973334
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.1842231040000115,
+      "metrics": {
+        "body_error_x_m": 0.012394201780667668,
+        "body_error_y_m": 0.022447012065367415,
+        "cross_track_m": 0.022426844917593752,
+        "displacement_m": 0.12563929174029462,
+        "remaining_m": 0.025641462291426668,
+        "yaw_drift_rad": 0.005696733874446025
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.863043762,
+        "sequence": 42,
+        "stamp_ns": 1785466482112995624,
+        "x": 0.25925240802348715,
+        "y": 0.027952726021117306,
+        "yaw": -0.0633027586896575,
+        "yaw_deg": -3.626980904452472
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.23391741299929,
+      "metrics": {
+        "body_error_x_m": 0.012394201780667668,
+        "body_error_y_m": 0.022447012065367415,
+        "cross_track_m": 0.022426844917593752,
+        "displacement_m": 0.12563929174029462,
+        "remaining_m": 0.025641462291426668,
+        "yaw_drift_rad": 0.005696733874446025
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.863043762,
+        "sequence": 42,
+        "stamp_ns": 1785466482112995624,
+        "x": 0.25925240802348715,
+        "y": 0.027952726021117306,
+        "yaw": -0.0633027586896575,
+        "yaw_deg": -3.626980904452472
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.284256875999745,
+      "metrics": {
+        "body_error_x_m": 0.0134406852238525,
+        "body_error_y_m": 0.007218760342533064,
+        "cross_track_m": 0.007145322161726087,
+        "displacement_m": 0.1227803489172406,
+        "remaining_m": 0.015256556628860097,
+        "yaw_drift_rad": 0.009527885135339087
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.963075057,
+        "sequence": 43,
+        "stamp_ns": 1785466482213172435,
+        "x": 0.2591471258596194,
+        "y": 0.04326986356508678,
+        "yaw": -0.06713390995055019,
+        "yaw_deg": -3.846489702377847
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.3339379579992965,
+      "metrics": {
+        "body_error_x_m": 0.0134406852238525,
+        "body_error_y_m": 0.007218760342533064,
+        "cross_track_m": 0.007145322161726087,
+        "displacement_m": 0.1227803489172406,
+        "remaining_m": 0.015256556628860097,
+        "yaw_drift_rad": 0.009527885135339087
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6972.963075057,
+        "sequence": 43,
+        "stamp_ns": 1785466482213172435,
+        "x": 0.2591471258596194,
+        "y": 0.04326986356508678,
+        "yaw": -0.06713390995055019,
+        "yaw_deg": -3.846489702377847
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.384215727999617,
+      "metrics": {
+        "body_error_x_m": 0.01793778452253973,
+        "body_error_y_m": 0.0007448407329966949,
+        "cross_track_m": 0.0006179678679028213,
+        "displacement_m": 0.11811114117548173,
+        "remaining_m": 0.017953242083105683,
+        "yaw_drift_rad": 0.011143940028214061
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.063036584,
+        "sequence": 44,
+        "stamp_ns": 1785466482313024759,
+        "x": 0.25509521711327304,
+        "y": 0.05005988420712718,
+        "yaw": -0.06874996484342528,
+        "yaw_deg": -3.9390828272010565
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.433930975999829,
+      "metrics": {
+        "body_error_x_m": 0.01793778452253973,
+        "body_error_y_m": 0.0007448407329966949,
+        "cross_track_m": 0.0006179678679028213,
+        "displacement_m": 0.11811114117548173,
+        "remaining_m": 0.017953242083105683,
+        "yaw_drift_rad": 0.011143940028214061
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.063036584,
+        "sequence": 44,
+        "stamp_ns": 1785466482313024759,
+        "x": 0.25509521711327304,
+        "y": 0.05005988420712718,
+        "yaw": -0.06874996484342528,
+        "yaw_deg": -3.9390828272010565
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.484258008999859,
+      "metrics": {
+        "body_error_x_m": 0.026653709508147983,
+        "body_error_y_m": 0.002916030881171999,
+        "cross_track_m": 0.0026008183828862283,
+        "displacement_m": 0.10939673718763453,
+        "remaining_m": 0.02681274821133945,
+        "yaw_drift_rad": 0.01589082902930672
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.163077214,
+        "sequence": 45,
+        "stamp_ns": 1785466482412993192,
+        "x": 0.24624591452157402,
+        "y": 0.048619756645828946,
+        "yaw": -0.07349685384451798,
+        "yaw_deg": -4.211059532780739
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.533942664999813,
+      "metrics": {
+        "body_error_x_m": 0.026653709508147983,
+        "body_error_y_m": 0.002916030881171999,
+        "cross_track_m": 0.0026008183828862283,
+        "displacement_m": 0.10939673718763453,
+        "remaining_m": 0.02681274821133945,
+        "yaw_drift_rad": 0.01589082902930672
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.163077214,
+        "sequence": 45,
+        "stamp_ns": 1785466482412993192,
+        "x": 0.24624591452157402,
+        "y": 0.048619756645828946,
+        "yaw": -0.07349685384451798,
+        "yaw_deg": -4.211059532780739
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.584252420999292,
+      "metrics": {
+        "body_error_x_m": 0.03505508276774667,
+        "body_error_y_m": 0.012457724956921686,
+        "cross_track_m": 0.0115423274060183,
+        "displacement_m": 0.10134450995051196,
+        "remaining_m": 0.03720287272450717,
+        "yaw_drift_rad": 0.030067953834275407
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.263070885,
+        "sequence": 46,
+        "stamp_ns": 1785466482512525796,
+        "x": 0.23703053457212359,
+        "y": 0.04023032117813365,
+        "yaw": -0.08767397864948681,
+        "yaw_deg": -5.023348949735683
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.633947658999205,
+      "metrics": {
+        "body_error_x_m": 0.03505508276774667,
+        "body_error_y_m": 0.012457724956921686,
+        "cross_track_m": 0.0115423274060183,
+        "displacement_m": 0.10134450995051196,
+        "remaining_m": 0.03720287272450717,
+        "yaw_drift_rad": 0.030067953834275407
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.263070885,
+        "sequence": 46,
+        "stamp_ns": 1785466482512525796,
+        "x": 0.23703053457212359,
+        "y": 0.04023032117813365,
+        "yaw": -0.08767397864948681,
+        "yaw_deg": -5.023348949735683
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.684227676999399,
+      "metrics": {
+        "body_error_x_m": 0.044507641615605734,
+        "body_error_y_m": 0.019599382985942493,
+        "cross_track_m": 0.01826324953602206,
+        "displacement_m": 0.092794721336309,
+        "remaining_m": 0.0486319439834853,
+        "yaw_drift_rad": 0.033900825949466196
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.363049293,
+        "sequence": 47,
+        "stamp_ns": 1785466482612886905,
+        "x": 0.22692938871966284,
+        "y": 0.034120404716933846,
+        "yaw": -0.0915068507646773,
+        "yaw_deg": -5.242956345349479
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.733914953999374,
+      "metrics": {
+        "body_error_x_m": 0.044507641615605734,
+        "body_error_y_m": 0.019599382985942493,
+        "cross_track_m": 0.01826324953602206,
+        "displacement_m": 0.092794721336309,
+        "remaining_m": 0.0486319439834853,
+        "yaw_drift_rad": 0.033900825949466196
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.363049293,
+        "sequence": 47,
+        "stamp_ns": 1785466482612886905,
+        "x": 0.22692938871966284,
+        "y": 0.034120404716933846,
+        "yaw": -0.0915068507646773,
+        "yaw_deg": -5.242956345349479
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.784229951999805,
+      "metrics": {
+        "body_error_x_m": 0.049368853424305206,
+        "body_error_y_m": 0.018281396166630538,
+        "cross_track_m": 0.01579145888993274,
+        "displacement_m": 0.08727197104048134,
+        "remaining_m": 0.052644972544696286,
+        "yaw_drift_rad": 0.05406552859059399
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.463049448,
+        "sequence": 48,
+        "stamp_ns": 1785466482713115215,
+        "x": 0.22194317719795556,
+        "y": 0.036904834540908024,
+        "yaw": -0.11167155340580519,
+        "yaw_deg": -6.398308701822411
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.833911220999653,
+      "metrics": {
+        "body_error_x_m": 0.049368853424305206,
+        "body_error_y_m": 0.018281396166630538,
+        "cross_track_m": 0.01579145888993274,
+        "displacement_m": 0.08727197104048134,
+        "remaining_m": 0.052644972544696286,
+        "yaw_drift_rad": 0.05406552859059399
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.463049448,
+        "sequence": 48,
+        "stamp_ns": 1785466482713115215,
+        "x": 0.22194317719795556,
+        "y": 0.036904834540908024,
+        "yaw": -0.11167155340580519,
+        "yaw_deg": -6.398308701822411
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.8842103379993205,
+      "metrics": {
+        "body_error_x_m": 0.05177541307431049,
+        "body_error_y_m": 0.009140381764359416,
+        "cross_track_m": 0.006692099507057105,
+        "displacement_m": 0.08417018178374544,
+        "remaining_m": 0.05257603995941228,
+        "yaw_drift_rad": 0.05118013284131173
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.563031333,
+        "sequence": 49,
+        "stamp_ns": 1785466482812950611,
+        "x": 0.22058005797864932,
+        "y": 0.04610571043139221,
+        "yaw": -0.10878615765652311,
+        "yaw_deg": -6.232987703163561
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.933985474999645,
+      "metrics": {
+        "body_error_x_m": 0.05177541307431049,
+        "body_error_y_m": 0.009140381764359416,
+        "cross_track_m": 0.006692099507057105,
+        "displacement_m": 0.08417018178374544,
+        "remaining_m": 0.05257603995941228,
+        "yaw_drift_rad": 0.05118013284131173
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.563031333,
+        "sequence": 49,
+        "stamp_ns": 1785466482812950611,
+        "x": 0.22058005797864932,
+        "y": 0.04610571043139221,
+        "yaw": -0.10878615765652311,
+        "yaw_deg": -6.232987703163561
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 4.984213531000023,
+      "metrics": {
+        "body_error_x_m": 0.05069464266807714,
+        "body_error_y_m": -0.017814128791743638,
+        "cross_track_m": 0.020522685421145777,
+        "displacement_m": 0.0887963469818228,
+        "remaining_m": 0.053733508910668186,
+        "yaw_drift_rad": 0.05803860972754871
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.66303571,
+        "sequence": 50,
+        "stamp_ns": 1785466482913153409,
+        "x": 0.22474128011008085,
+        "y": 0.07311536062838779,
+        "yaw": -0.11564463454275986,
+        "yaw_deg": -6.625949482632953
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.033918013999937,
+      "metrics": {
+        "body_error_x_m": 0.05069464266807714,
+        "body_error_y_m": -0.017814128791743638,
+        "cross_track_m": 0.020522685421145777,
+        "displacement_m": 0.0887963469818228,
+        "remaining_m": 0.053733508910668186,
+        "yaw_drift_rad": 0.05803860972754871
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.66303571,
+        "sequence": 50,
+        "stamp_ns": 1785466482913153409,
+        "x": 0.22474128011008085,
+        "y": 0.07311536062838779,
+        "yaw": -0.11564463454275986,
+        "yaw_deg": -6.625949482632953
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.084201143999962,
+      "metrics": {
+        "body_error_x_m": 0.04766097680441708,
+        "body_error_y_m": -0.04861664303568679,
+        "cross_track_m": 0.05153934504435937,
+        "displacement_m": 0.10507612713580493,
+        "remaining_m": 0.06808191162130053,
+        "yaw_drift_rad": 0.06748762636288319
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.76302531,
+        "sequence": 51,
+        "stamp_ns": 1785466483012927293,
+        "x": 0.23181902494284032,
+        "y": 0.10375401474764942,
+        "yaw": -0.12509365117809462,
+        "yaw_deg": -7.16733825638654
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.133916752999539,
+      "metrics": {
+        "body_error_x_m": 0.04766097680441708,
+        "body_error_y_m": -0.04861664303568679,
+        "cross_track_m": 0.05153934504435937,
+        "displacement_m": 0.10507612713580493,
+        "remaining_m": 0.06808191162130053,
+        "yaw_drift_rad": 0.06748762636288319
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.76302531,
+        "sequence": 51,
+        "stamp_ns": 1785466483012927293,
+        "x": 0.23181902494284032,
+        "y": 0.10375401474764942,
+        "yaw": -0.12509365117809462,
+        "yaw_deg": -7.16733825638654
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.184248087999549,
+      "metrics": {
+        "body_error_x_m": 0.04727385295037549,
+        "body_error_y_m": -0.06422073390823156,
+        "cross_track_m": 0.06724135415050016,
+        "displacement_m": 0.11491110692865925,
+        "remaining_m": 0.07974408966491252,
+        "yaw_drift_rad": 0.07106570000899248
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.863066349,
+        "sequence": 52,
+        "stamp_ns": 1785466483112936258,
+        "x": 0.23439935335812478,
+        "y": 0.11932658624642295,
+        "yaw": -0.12867172482420383,
+        "yaw_deg": -7.3723467750955844
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.2339046719998805,
+      "metrics": {
+        "body_error_x_m": 0.04727385295037549,
+        "body_error_y_m": -0.06422073390823156,
+        "cross_track_m": 0.06724135415050016,
+        "displacement_m": 0.11491110692865925,
+        "remaining_m": 0.07974408966491252,
+        "yaw_drift_rad": 0.07106570000899248
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.863066349,
+        "sequence": 52,
+        "stamp_ns": 1785466483112936258,
+        "x": 0.23439935335812478,
+        "y": 0.11932658624642295,
+        "yaw": -0.12867172482420383,
+        "yaw_deg": -7.3723467750955844
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.284245739999278,
+      "metrics": {
+        "body_error_x_m": 0.04473831114813558,
+        "body_error_y_m": -0.06659516948497404,
+        "cross_track_m": 0.06980716921395168,
+        "displacement_m": 0.11911204407297002,
+        "remaining_m": 0.0802273836237965,
+        "yaw_drift_rad": 0.08025896600003657
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.963063988,
+        "sequence": 53,
+        "stamp_ns": 1785466483212977170,
+        "x": 0.23788006082567406,
+        "y": 0.12168233372677603,
+        "yaw": -0.1378649908152477,
+        "yaw_deg": -7.899082116323552
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.333929096999782,
+      "metrics": {
+        "body_error_x_m": 0.04473831114813558,
+        "body_error_y_m": -0.06659516948497404,
+        "cross_track_m": 0.06980716921395168,
+        "displacement_m": 0.11911204407297002,
+        "remaining_m": 0.0802273836237965,
+        "yaw_drift_rad": 0.08025896600003657
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6973.963063988,
+        "sequence": 53,
+        "stamp_ns": 1785466483212977170,
+        "x": 0.23788006082567406,
+        "y": 0.12168233372677603,
+        "yaw": -0.1378649908152477,
+        "yaw_deg": -7.899082116323552
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.384285056999943,
+      "metrics": {
+        "body_error_x_m": 0.04314585725598846,
+        "body_error_y_m": -0.059103981254801805,
+        "cross_track_m": 0.062369819933578416,
+        "displacement_m": 0.11597706305077063,
+        "remaining_m": 0.0731768105243874,
+        "yaw_drift_rad": 0.08425178069113892
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.063107598,
+        "sequence": 54,
+        "stamp_ns": 1785466483312785387,
+        "x": 0.2386856035077672,
+        "y": 0.11418106813068694,
+        "yaw": -0.14185780550635005,
+        "yaw_deg": -8.127853546501548
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.434063613000035,
+      "metrics": {
+        "body_error_x_m": 0.04314585725598846,
+        "body_error_y_m": -0.059103981254801805,
+        "cross_track_m": 0.062369819933578416,
+        "displacement_m": 0.11597706305077063,
+        "remaining_m": 0.0731768105243874,
+        "yaw_drift_rad": 0.08425178069113892
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.063107598,
+        "sequence": 54,
+        "stamp_ns": 1785466483312785387,
+        "x": 0.2386856035077672,
+        "y": 0.11418106813068694,
+        "yaw": -0.14185780550635005,
+        "yaw_deg": -8.127853546501548
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.484319769999274,
+      "metrics": {
+        "body_error_x_m": 0.040645116526939404,
+        "body_error_y_m": -0.041573297473704446,
+        "cross_track_m": 0.04437489145538941,
+        "displacement_m": 0.10802116367891575,
+        "remaining_m": 0.05814090264457203,
+        "yaw_drift_rad": 0.07568284139187798
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.163142534,
+        "sequence": 55,
+        "stamp_ns": 1785466483413025856,
+        "x": 0.2382820566907815,
+        "y": 0.09617677894724114,
+        "yaw": -0.1332888662070891,
+        "yaw_deg": -7.636889489750106
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.533984371999395,
+      "metrics": {
+        "body_error_x_m": 0.040645116526939404,
+        "body_error_y_m": -0.041573297473704446,
+        "cross_track_m": 0.04437489145538941,
+        "displacement_m": 0.10802116367891575,
+        "remaining_m": 0.05814090264457203,
+        "yaw_drift_rad": 0.07568284139187798
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.163142534,
+        "sequence": 55,
+        "stamp_ns": 1785466483413025856,
+        "x": 0.2382820566907815,
+        "y": 0.09617677894724114,
+        "yaw": -0.1332888662070891,
+        "yaw_deg": -7.636889489750106
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.584316082999976,
+      "metrics": {
+        "body_error_x_m": 0.039767103450364875,
+        "body_error_y_m": -0.020661415969594636,
+        "cross_track_m": 0.02299783331075456,
+        "displacement_m": 0.10026217087851828,
+        "remaining_m": 0.0448142458008683,
+        "yaw_drift_rad": 0.06378601667754014
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.263140328,
+        "sequence": 56,
+        "stamp_ns": 1785466483512503862,
+        "x": 0.2360693112934663,
+        "y": 0.07489564624995663,
+        "yaw": -0.1213920414927513,
+        "yaw_deg": -6.95525164401162
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.634060698999747,
+      "metrics": {
+        "body_error_x_m": 0.039767103450364875,
+        "body_error_y_m": -0.020661415969594636,
+        "cross_track_m": 0.02299783331075456,
+        "displacement_m": 0.10026217087851828,
+        "remaining_m": 0.0448142458008683,
+        "yaw_drift_rad": 0.06378601667754014
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.263140328,
+        "sequence": 56,
+        "stamp_ns": 1785466483512503862,
+        "x": 0.2360693112934663,
+        "y": 0.07489564624995663,
+        "yaw": -0.1213920414927513,
+        "yaw_deg": -6.95525164401162
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.684340019000047,
+      "metrics": {
+        "body_error_x_m": 0.039975748414110876,
+        "body_error_y_m": -0.005384961198329309,
+        "cross_track_m": 0.0076741242028028215,
+        "displacement_m": 0.09675686199331912,
+        "remaining_m": 0.04033681033963643,
+        "yaw_drift_rad": 0.061590248783390145
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.363160259,
+        "sequence": 57,
+        "stamp_ns": 1785466483612764358,
+        "x": 0.23399004052876501,
+        "y": 0.059671151967383346,
+        "yaw": -0.11919627359860123,
+        "yaw_deg": -6.829443410886491
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.7339751809995505,
+      "metrics": {
+        "body_error_x_m": 0.039975748414110876,
+        "body_error_y_m": -0.005384961198329309,
+        "cross_track_m": 0.0076741242028028215,
+        "displacement_m": 0.09675686199331912,
+        "remaining_m": 0.04033681033963643,
+        "yaw_drift_rad": 0.061590248783390145
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.363160259,
+        "sequence": 57,
+        "stamp_ns": 1785466483612764358,
+        "x": 0.23399004052876501,
+        "y": 0.059671151967383346,
+        "yaw": -0.11919627359860123,
+        "yaw_deg": -6.829443410886491
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": false,
+      "elapsed_s": 5.784209004999866,
+      "metrics": {
+        "body_error_x_m": 0.04110026557121541,
+        "body_error_y_m": 0.004333572842467967,
+        "cross_track_m": 0.0020133053578205093,
+        "displacement_m": 0.09479448067504989,
+        "remaining_m": 0.04132809799162564,
+        "yaw_drift_rad": 0.06038841747448309
+      },
+      "phase": "post_pulse_settle",
+      "pose": {
+        "received_at": 6974.463029154,
+        "sequence": 58,
+        "stamp_ns": 1785466483713138580,
+        "x": 0.2317171577072357,
+        "y": 0.050105631723097246,
+        "yaw": -0.11799444228969422,
+        "yaw_deg": -6.760583549199437
+      },
+      "pulse_index": 1
+    },
+    {
+      "command": {
+        "omega": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "decision_eligible": true,
+      "elapsed_s": 5.784209004999866,
+      "metrics": {
+        "body_error_x_m": 0.04110026557121541,
+        "body_error_y_m": 0.004333572842467967,
+        "cross_track_m": 0.0020133053578205093,
+        "displacement_m": 0.09479448067504989,
+        "remaining_m": 0.04132809799162564,
+        "yaw_drift_rad": 0.06038841747448309
+      },
+      "phase": "post_pulse_settle_evaluation",
+      "pose": {
+        "received_at": 6974.463029154,
+        "sequence": 58,
+        "stamp_ns": 1785466483713138580,
+        "x": 0.2317171577072357,
+        "y": 0.050105631723097246,
+        "yaw": -0.11799444228969422,
+        "yaw_deg": -6.760583549199437
+      },
+      "pulse_index": 1
+    }
+  ],
+  "schema_version": 2,
+  "scope": "supervised_phase_aware_pulsed_relative_goal",
+  "start_pose": {
+    "received_at": 6970.806505343,
+    "sequence": 22,
+    "stamp_ns": 1785466480113080024,
+    "x": 0.1372483669587753,
+    "y": 0.057956818956631406,
+    "yaw": -0.05760602481521126,
+    "yaw_deg": -3.300582096437493
+  },
+  "started_at_utc": "2026-07-31T02:54:37.496878+00:00",
+  "status": "success",
+  "thresholds": {
+    "configured_max_pulse_s": 0.75,
+    "firmware_watchdog_s": 0.25,
+    "geofence_radius_m": 0.55,
+    "goal_hold_s": 0.5,
+    "goal_tolerance_m": 0.07,
+    "max_abs_lateral_mps": 0.15,
+    "max_consecutive_no_progress_pulses": 2,
+    "max_cross_track_m": 0.15,
+    "max_divergence_m": 0.08,
+    "max_pose_jump_m": 0.1,
+    "max_pulse_s": 0.9,
+    "max_yaw_drift_deg": 14.999999999999998,
+    "max_yaw_jump_deg": 12.000000000000002,
+    "min_lateral_pulse_s": 0.75,
+    "min_longitudinal_pulse_s": 0.35,
+    "min_progress_per_pulse_m": 0.01,
+    "odom_stale_s": 0.3,
+    "pulse_speed_mps": 0.2,
+    "settle_max_endpoint_translation_m": 0.02,
+    "settle_max_endpoint_yaw_deg": 2.0,
+    "settle_max_s": 3.5,
+    "settle_min_s": 2.0,
+    "settle_stability_window_s": 1.0
+  },
+  "zero_command_count": 109
+}

@@ -1,0 +1,59 @@
+{
+  "actions": [],
+  "allowed_running_modes": [
+    0,
+    1
+  ],
+  "base_frame": "base_footprint",
+  "body_goal_m": {
+    "forward": 0.25,
+    "left": 0.1
+  },
+  "cleanup_errors": [],
+  "ended_at_utc": "2026-07-30T07:54:24.592054+00:00",
+  "interface": "eno2",
+  "lateral_velocity_commanded": false,
+  "map_goal_supported": false,
+  "max_actions": 10,
+  "max_duration_s": 75.0,
+  "mixed_turn_translation_commanded": false,
+  "mode_transition_requested": false,
+  "obstacle_avoidance_supported": false,
+  "odom_frame": "odom_lio",
+  "odom_topic": "/g1/lio/odom",
+  "reason": "ROS_LOCALHOST_ONLY='0'; expected '1' for the isolated LIO graph",
+  "required_start_state": {
+    "fsm_id": 501,
+    "fsm_mode": 0
+  },
+  "safety_events": [],
+  "samples": [],
+  "schema_version": 1,
+  "scope": "supervised_rotate_advance_relative_goal_odom_lio",
+  "started_at_utc": "2026-07-30T07:54:24.591835+00:00",
+  "status": "aborted",
+  "target_frame": "odom_lio",
+  "target_latched_once": false,
+  "thresholds": {
+    "firmware_watchdog_s": 0.25,
+    "forward_pulse_s": [
+      0.35,
+      0.75
+    ],
+    "forward_speed_mps": 0.2,
+    "geofence_radius_m": 0.65,
+    "goal_tolerance_m": 0.1,
+    "hard_route_deviation_m": 0.3,
+    "heading_action_threshold_deg": 8.0,
+    "max_cumulative_settled_yaw_deg": 180.0,
+    "max_settled_travel_m": 0.9,
+    "settle_max_s": 5.0,
+    "settle_min_s": 2.0,
+    "settle_window_s": 1.0,
+    "turn_pulse_s": [
+      0.35,
+      1.0
+    ],
+    "turn_rate_rad_s": 0.25
+  }
+}

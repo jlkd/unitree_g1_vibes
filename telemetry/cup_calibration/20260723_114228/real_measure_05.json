@@ -1,0 +1,60 @@
+{
+  "measurement_id": "real_measure_05",
+  "source_record_label": "real_measure_05",
+  "source_record_created_unix_s": 1784778148.6720266,
+  "measurement_point": "center of the visible upper cup-lid surface",
+  "reference_frame": "pelvis/base_link: X forward, Y left, Z up",
+  "robot_was_repositioned_before_recording": true,
+  "predicted_base_xyz_m": [
+    0.5133623034251242,
+    0.027706396716101235,
+    0.2541028631295604
+  ],
+  "predicted_base_std_m": [
+    0.0012482046414148433,
+    0.0002667221901320659,
+    0.0006272869141885416
+  ],
+  "sample_count": 34,
+  "duration_s": 9.991068840026855,
+  "confidence_mean": 0.7679604064015781,
+  "measured_base_xyz_m": [
+    0.523,
+    0.035,
+    0.185
+  ],
+  "measured_base_xy_m": [
+    0.523,
+    0.035
+  ],
+  "measurement_residual_xy_measured_minus_predicted_m": [
+    0.0096376965748758,
+    0.007293603283898765
+  ],
+  "measurement_residual_xyz_measured_minus_predicted_m": [
+    0.0096376965748758,
+    0.007293603283898765,
+    -0.0691028631295604
+  ],
+  "post_measurement_frame_diagnostic": {
+    "pelvis_imu_rpy_deg": [
+      1.8,
+      3.9,
+      43.5
+    ],
+    "gravity_aligned_prediction_approx_m": [
+      0.5295,
+      0.0197,
+      0.2193
+    ],
+    "measured_minus_gravity_aligned_approx_m": [
+      -0.0065,
+      0.0153,
+      -0.0343
+    ],
+    "interpretation": "Tape measurements are gravity-aligned, while point_base_pelvis_m is body-fixed. Pelvis pitch accounts for roughly half of the apparent Z discrepancy; the remainder is an approximately constant camera-extrinsic offset."
+  },
+  "operator_estimated_xy_uncertainty_m": 0.020,
+  "measurement_status": "measured",
+  "notes": "Independent absolute measurement after the robot was moved. Full X/Y/Z supplied by operator; Z remained 0.185 m while the predicted Z changed with waist posture."
+}

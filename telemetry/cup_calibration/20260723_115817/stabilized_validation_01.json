@@ -1,0 +1,23 @@
+{
+  "validation_id": "stabilized_validation_01",
+  "validation_type": "same-pose implementation check; not an independent calibration pose",
+  "reference_frame": "base_stabilized: pelvis origin, heading-preserving horizontal X/Y, gravity-up Z",
+  "predicted_mean_xyz_m": [
+    0.5231336616070537,
+    0.03549285590406832,
+    0.18465209114979642
+  ],
+  "measured_xyz_m": [
+    0.523,
+    0.035,
+    0.185
+  ],
+  "measured_minus_predicted_m": [
+    -0.0001336616070537,
+    -0.00049285590406832,
+    0.00034790885020358
+  ],
+  "sample_count": 37,
+  "measurement_status": "pass",
+  "notes": "Confirms IMU gravity alignment and configured translation are applied correctly. Move the robot and repeat for independent validation."
+}

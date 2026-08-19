@@ -1,0 +1,606 @@
+{
+  "ended_at_utc": "2026-07-31T06:23:07.065410+00:00",
+  "fsm_samples": [
+    {
+      "elapsed_s": 0.00016517299809493124,
+      "fsm_id": 501,
+      "fsm_mode": 0
+    },
+    {
+      "elapsed_s": 0.3005275879986584,
+      "fsm_id": 501,
+      "fsm_mode": 1
+    },
+    {
+      "elapsed_s": 0.600144462998287,
+      "fsm_id": 501,
+      "fsm_mode": 1
+    },
+    {
+      "elapsed_s": 0.852421998999489,
+      "fsm_id": 501,
+      "fsm_mode": 1
+    }
+  ],
+  "goal": {
+    "x": -0.665,
+    "y": 1.01,
+    "yaw": 2.359685149
+  },
+  "initial_map_pose": {
+    "x": -0.14100835017249427,
+    "y": 0.8242933976034803,
+    "yaw": 2.6203029612080817
+  },
+  "interface": "eno2",
+  "max_duration_s": 120.0,
+  "mission_start": {
+    "x": 0.062619374,
+    "y": 0.384960696,
+    "yaw": 1.852197823
+  },
+  "path_updates": [],
+  "policy": {
+    "angular_accel_limit_rad_s2": 0.5,
+    "background_replan_period_s": 0.75,
+    "control_hz": 20.0,
+    "goal_position_tolerance_m": 0.1,
+    "goal_yaw_tolerance_deg": 10.0,
+    "lateral_velocity_enabled": false,
+    "linear_accel_limit_mps2": 0.12,
+    "lookahead_m": 0.45,
+    "max_forward_mps": 0.2,
+    "max_rotate_omega_rad_s": 0.25,
+    "max_track_omega_rad_s": 0.18,
+    "planned_intermediate_stops": 0
+  },
+  "post_stop_samples": [],
+  "reason": "map-to-odom TF stale: 3.03 s",
+  "required_state": {
+    "fsm_id": 501,
+    "fsm_mode": 0
+  },
+  "samples": [
+    {
+      "command": {
+        "omega": 0.025,
+        "vx": 0.006,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02050340827580893,
+      "elapsed_s": 0.00016517299809493124,
+      "goal_distance_m": 0.5559264261236467,
+      "heading_error_deg": 14.40698092667215,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14100835017249427,
+        "y": 0.8242933976034803,
+        "yaw": 2.6203029612080817,
+        "yaw_deg": 150.13230072285495
+      },
+      "mode": "track",
+      "odom_age_s": 0.02796463399863569,
+      "path_age_s": 0.004493049997108756,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.275908721
+    },
+    {
+      "command": {
+        "omega": 0.05,
+        "vx": 0.012,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02050340827580893,
+      "elapsed_s": 0.050093718000425724,
+      "goal_distance_m": 0.5559264261236467,
+      "heading_error_deg": 14.40698092667215,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14100835017249427,
+        "y": 0.8242933976034803,
+        "yaw": 2.6203029612080817,
+        "yaw_deg": 150.13230072285495
+      },
+      "mode": "track",
+      "odom_age_s": 0.07789317900096648,
+      "path_age_s": 0.053986817998520564,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.32597525
+    },
+    {
+      "command": {
+        "omega": 0.07500000000000001,
+        "vx": 0.018000000000000002,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.019605452563222596,
+      "elapsed_s": 0.1005812010007503,
+      "goal_distance_m": 0.5559246556424539,
+      "heading_error_deg": 14.50994282500048,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14069875975565088,
+        "y": 0.8251745898708241,
+        "yaw": 2.6205692725027276,
+        "yaw_deg": 150.14755923607484
+      },
+      "mode": "track",
+      "odom_age_s": 3.549200118868612e-05,
+      "path_age_s": 0.10393524299797718,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.376390112
+    },
+    {
+      "command": {
+        "omega": 0.1,
+        "vx": 0.024,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.019605452563222596,
+      "elapsed_s": 0.15030501100045512,
+      "goal_distance_m": 0.5559246556424539,
+      "heading_error_deg": 14.50994282500048,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14069875975565088,
+        "y": 0.8251745898708241,
+        "yaw": 2.6205692725027276,
+        "yaw_deg": 150.14755923607484
+      },
+      "mode": "track",
+      "odom_age_s": 0.04975930200089351,
+      "path_age_s": 0.15316152599916677,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.426136656
+    },
+    {
+      "command": {
+        "omega": 0.125,
+        "vx": 0.03,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.019605452563222596,
+      "elapsed_s": 0.20038317400030792,
+      "goal_distance_m": 0.5559246556424539,
+      "heading_error_deg": 14.50994282500048,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14069875975565088,
+        "y": 0.8251745898708241,
+        "yaw": 2.6205692725027276,
+        "yaw_deg": 150.14755923607484
+      },
+      "mode": "track",
+      "odom_age_s": 0.0998374650007463,
+      "path_age_s": 0.20349544199780212,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.426222841
+    },
+    {
+      "command": {
+        "omega": 0.15,
+        "vx": 0.036,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.019605452563222596,
+      "elapsed_s": 0.2501567649997014,
+      "goal_distance_m": 0.5559246556424539,
+      "heading_error_deg": 14.50994282500048,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14069875975565088,
+        "y": 0.8251745898708241,
+        "yaw": 2.6205692725027276,
+        "yaw_deg": 150.14755923607484
+      },
+      "mode": "track",
+      "odom_age_s": 0.1496110560001398,
+      "path_age_s": 0.25356994399771793,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.476064442
+    },
+    {
+      "command": {
+        "omega": 0.175,
+        "vx": 0.041999999999999996,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.019303478695129175,
+      "elapsed_s": 0.3005275879986584,
+      "goal_distance_m": 0.5562070379699746,
+      "heading_error_deg": 14.55945297950968,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14029898172590344,
+        "y": 0.8254597320109808,
+        "yaw": 2.620547676799914,
+        "yaw_deg": 150.146321893448
+      },
+      "mode": "track",
+      "odom_age_s": 3.0142000468913466e-05,
+      "path_age_s": 0.3049476539999887,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.526352292
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.047999999999999994,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.019303478695129175,
+      "elapsed_s": 0.35028762399815605,
+      "goal_distance_m": 0.5562070379699746,
+      "heading_error_deg": 14.55945297950968,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14029898172590344,
+        "y": 0.8254597320109808,
+        "yaw": 2.620547676799914,
+        "yaw_deg": 150.146321893448
+      },
+      "mode": "track",
+      "odom_age_s": 0.049790177999966545,
+      "path_age_s": 0.35347867499876884,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.526058326
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.05399999999999999,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.019303478695129175,
+      "elapsed_s": 0.40008625900009065,
+      "goal_distance_m": 0.5562070379699746,
+      "heading_error_deg": 14.55945297950968,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14029898172590344,
+        "y": 0.8254597320109808,
+        "yaw": 2.620547676799914,
+        "yaw_deg": 150.146321893448
+      },
+      "mode": "track",
+      "odom_age_s": 0.09958881300190114,
+      "path_age_s": 0.40305518899913295,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.575907558
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.05999999999999999,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.0198519441143926,
+      "elapsed_s": 0.45043041600001743,
+      "goal_distance_m": 0.5563355187340987,
+      "heading_error_deg": 14.50422219058094,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14035539685945467,
+        "y": 0.8249128588998191,
+        "yaw": 2.6203117104092035,
+        "yaw_deg": 150.13280201515335
+      },
+      "mode": "track",
+      "odom_age_s": 3.203899905201979e-05,
+      "path_age_s": 0.4534508789984102,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.626182437
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.06599999999999999,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.0198519441143926,
+      "elapsed_s": 0.5002395150004304,
+      "goal_distance_m": 0.5563355187340987,
+      "heading_error_deg": 14.50422219058094,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14035539685945467,
+        "y": 0.8249128588998191,
+        "yaw": 2.6203117104092035,
+        "yaw_deg": 150.13280201515335
+      },
+      "mode": "track",
+      "odom_age_s": 0.04984113799946499,
+      "path_age_s": 0.5031866999997874,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.676017739
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.072,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.0198519441143926,
+      "elapsed_s": 0.5503040879993932,
+      "goal_distance_m": 0.5563355187340987,
+      "heading_error_deg": 14.50422219058094,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14035539685945467,
+        "y": 0.8249128588998191,
+        "yaw": 2.6203117104092035,
+        "yaw_deg": 150.13280201515335
+      },
+      "mode": "track",
+      "odom_age_s": 0.09990571099842782,
+      "path_age_s": 0.5534937069969601,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.676138122
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.078,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.0198519441143926,
+      "elapsed_s": 0.600144462998287,
+      "goal_distance_m": 0.5563355187340987,
+      "heading_error_deg": 14.50422219058094,
+      "lookahead": {
+        "x": -0.576219910293327,
+        "y": 0.9446669796675727
+      },
+      "map_pose": {
+        "x": -0.14035539685945467,
+        "y": 0.8249128588998191,
+        "yaw": 2.6203117104092035,
+        "yaw_deg": 150.13280201515335
+      },
+      "mode": "track",
+      "odom_age_s": 0.14974608599732164,
+      "path_age_s": 0.6056371149970801,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5740209982091317,
+      "tf_age_s": 2.726001271
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.084,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02330557455864904,
+      "elapsed_s": 0.6506465940001362,
+      "goal_distance_m": 0.5549505955743437,
+      "heading_error_deg": 13.710042016409906,
+      "lookahead": {
+        "x": -0.5772093820887856,
+        "y": 0.9450691266707635
+      },
+      "map_pose": {
+        "x": -0.14298630774683824,
+        "y": 0.8216602308896495,
+        "yaw": 2.6254024309683803,
+        "yaw_deg": 150.42447881787464
+      },
+      "mode": "track",
+      "odom_age_s": 3.6305002140579745e-05,
+      "path_age_s": 0.6536827239979175,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5729529267479534,
+      "tf_age_s": 2.776489783
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.09000000000000001,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02330557455864904,
+      "elapsed_s": 0.7001669599994784,
+      "goal_distance_m": 0.5549505955743437,
+      "heading_error_deg": 13.710042016409906,
+      "lookahead": {
+        "x": -0.5772093820887856,
+        "y": 0.9450691266707635
+      },
+      "map_pose": {
+        "x": -0.14298630774683824,
+        "y": 0.8216602308896495,
+        "yaw": 2.6254024309683803,
+        "yaw_deg": 150.42447881787464
+      },
+      "mode": "track",
+      "odom_age_s": 0.049556671001482755,
+      "path_age_s": 0.703284947998327,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.5729529267479534,
+      "tf_age_s": 2.826015336
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.09600000000000002,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02330557455864904,
+      "elapsed_s": 0.7502601539999887,
+      "goal_distance_m": 0.5549505955743437,
+      "heading_error_deg": 13.710042016409906,
+      "lookahead": {
+        "x": -0.5772093820887856,
+        "y": 0.9450691266707635
+      },
+      "map_pose": {
+        "x": -0.14298630774683824,
+        "y": 0.8216602308896495,
+        "yaw": 2.6254024309683803,
+        "yaw_deg": 150.42447881787464
+      },
+      "mode": "track",
+      "odom_age_s": 0.09964986500199302,
+      "path_age_s": 0.7545308099979593,
+      "path_version": 1,
+      "plan_pending": true,
+      "remaining_path_m": 0.5729529267479534,
+      "tf_age_s": 2.825973239
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.10200000000000002,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02330557455864904,
+      "elapsed_s": 0.80011193899918,
+      "goal_distance_m": 0.5549505955743437,
+      "heading_error_deg": 13.710042016409906,
+      "lookahead": {
+        "x": -0.5772093820887856,
+        "y": 0.9450691266707635
+      },
+      "map_pose": {
+        "x": -0.14298630774683824,
+        "y": 0.8216602308896495,
+        "yaw": 2.6254024309683803,
+        "yaw_deg": 150.42447881787464
+      },
+      "mode": "track",
+      "odom_age_s": 0.14950165000118432,
+      "path_age_s": 0.8033578679969651,
+      "path_version": 1,
+      "plan_pending": true,
+      "remaining_path_m": 0.5729529267479534,
+      "tf_age_s": 2.875869281
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.10800000000000003,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02330557455864904,
+      "elapsed_s": 0.852421998999489,
+      "goal_distance_m": 0.5549505955743437,
+      "heading_error_deg": 13.710042016409906,
+      "lookahead": {
+        "x": -0.5772093820887856,
+        "y": 0.9450691266707635
+      },
+      "map_pose": {
+        "x": -0.14298630774683824,
+        "y": 0.8216602308896495,
+        "yaw": 2.6254024309683803,
+        "yaw_deg": 150.42447881787464
+      },
+      "mode": "track",
+      "odom_age_s": 0.20181171000149334,
+      "path_age_s": 0.8568077909985732,
+      "path_version": 1,
+      "plan_pending": true,
+      "remaining_path_m": 0.5729529267479534,
+      "tf_age_s": 2.928183378
+    },
+    {
+      "command": {
+        "omega": 0.18,
+        "vx": 0.11400000000000003,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02438726106041807,
+      "elapsed_s": 0.9003747169990675,
+      "goal_distance_m": 0.5548100410319674,
+      "heading_error_deg": 13.621052080664851,
+      "lookahead": {
+        "x": -0.5775999837419159,
+        "y": 0.9452278773142571
+      },
+      "map_pose": {
+        "x": -0.1435107041267559,
+        "y": 0.8206244579690359,
+        "yaw": 2.6243303803130127,
+        "yaw_deg": 150.36305483989784
+      },
+      "mode": "track",
+      "odom_age_s": 3.455800106166862e-05,
+      "path_age_s": 0.9033616239976254,
+      "path_version": 1,
+      "plan_pending": true,
+      "remaining_path_m": 0.5725312972681518,
+      "tf_age_s": 2.976102928
+    }
+  ],
+  "schema_version": 2,
+  "scope": "supervised_continuous_nav2_path",
+  "started_at_utc": "2026-07-31T06:23:03.060469+00:00",
+  "status": "aborted",
+  "topics": {
+    "odom": "/g1/lio/odom",
+    "planner": "/compute_path_to_pose",
+    "ready": "/g1/navigation/planning_ready"
+  }
+}

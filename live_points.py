@@ -45,6 +45,14 @@ MOUNT = os.environ.get("LIVOX_MOUNT", "upside_down").lower()
 if MOUNT not in {"normal", "upside_down"}:
     raise SystemExit("LIVOX_MOUNT must be 'normal' or 'upside_down'")
 
+# Open3D 0.16's legacy Visualizer does not benefit from its CUDA tensor
+# backend.  On this laptop the CUDA pybind module loads successfully but then
+# crashes while creating the GLFW/OpenGL window.  Hide CUDA before importing
+# Open3D so it selects the bundled CPU pybind module, which has a stable
+# Visualizer.  Advanced users can explicitly opt back into CUDA for diagnosis.
+if os.environ.get("LIVOX_OPEN3D_DEVICE", "cpu").lower() != "cuda":
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+
 import numpy as np  # after env check – avoids unused import earlier
 import open3d as o3d
 
@@ -73,7 +81,10 @@ class _Viewer:
 
     def __init__(self):
         self._vis = o3d.visualization.Visualizer()
-        self._vis.create_window(window_name="Livox – live point-cloud", width=1280, height=720)
+        if not self._vis.create_window(
+            window_name="Livox – live point-cloud", width=1280, height=720
+        ):
+            raise RuntimeError("Open3D could not create the point-cloud window")
 
         # We keep a *ring-buffer* of the most recent N frames and visualise
         # the *union*.  This removes the distracting “blinking” that occurs
@@ -130,14 +141,20 @@ class LiveViewer(_Livox):
     """Thin proxy between SDK callback and the :class:`_Viewer`."""
 
     def __init__(self):
+        # Establish the graphics context before starting Livox's native worker
+        # threads.  If window creation fails, the sensor is never touched.
+        self._view = _Viewer()
+
         # SDK2 requires a JSON config path; SDK1 does not.  Try the new API
         # first and gracefully fall back if the signature does not match.
-        if _SDK2:
-            super().__init__("mid360_config.json", host_ip="192.168.123.222")  # type: ignore[arg-type]
-        else:
-            super().__init__()  # SDK1 has no required arguments
-
-        self._view = _Viewer()
+        try:
+            if _SDK2:
+                super().__init__("mid360_config.json", host_ip="192.168.123.222")  # type: ignore[arg-type]
+            else:
+                super().__init__()  # SDK1 has no required arguments
+        except BaseException:
+            self._view.close()
+            raise
 
     # ------------------------------------------------------------------
     # Callback from SDK base-class – runs in *background* thread(s)

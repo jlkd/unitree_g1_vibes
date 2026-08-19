@@ -1,0 +1,14 @@
+{
+  "source": "/home/pzy/project/g1-manipulation-challenge/datasets/cup_yolo",
+  "seed": 20260723,
+  "variants_per_positive": 3,
+  "original_train_images": 300,
+  "validation_images_unchanged": 60,
+  "generated_positive_images": 600,
+  "mode_counts": {
+    "logo_pixelate": 200,
+    "context_block": 200,
+    "soft_occluder": 200
+  },
+  "warning": "Synthetic validation is intentionally disabled; collect a real occlusion evaluation session."
+}

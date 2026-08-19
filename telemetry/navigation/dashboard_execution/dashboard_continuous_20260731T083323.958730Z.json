@@ -1,0 +1,152 @@
+{
+  "ended_at_utc": "2026-07-31T08:33:26.809905+00:00",
+  "fsm_samples": [
+    {
+      "elapsed_s": 0.0023541189984825905,
+      "fsm_id": 501,
+      "fsm_mode": 0
+    }
+  ],
+  "goal": {
+    "x": 0.39,
+    "y": 1.504,
+    "yaw": 1.308996939
+  },
+  "initial_map_pose": {
+    "x": 0.12081227153794044,
+    "y": 0.4885685745387285,
+    "yaw": -1.4458451208139904
+  },
+  "interface": "eno2",
+  "max_duration_s": 120.0,
+  "mission_start": {
+    "x": 0.119222518,
+    "y": 0.490027163,
+    "yaw": -1.445030878
+  },
+  "path_updates": [],
+  "policy": {
+    "angular_accel_limit_rad_s2": 0.5,
+    "background_replan_period_s": 0.75,
+    "control_hz": 20.0,
+    "final_yaw_blend_distance_m": 0.45,
+    "final_yaw_position_exit_m": 0.15,
+    "goal_position_tolerance_m": 0.1,
+    "goal_yaw_tolerance_deg": 10.0,
+    "lateral_velocity_enabled": false,
+    "linear_accel_limit_mps2": 0.12,
+    "lookahead_m": 0.45,
+    "max_final_yaw_omega_rad_s": 0.15,
+    "max_forward_mps": 0.2,
+    "max_rotate_omega_rad_s": 0.25,
+    "max_track_omega_rad_s": 0.18,
+    "min_track_forward_mps": 0.2,
+    "planned_intermediate_stops": 0,
+    "rotate_enter_threshold_deg": 25.0,
+    "rotate_exit_threshold_deg": 10.0
+  },
+  "post_stop_samples": [],
+  "reason": "odometry header stamp stale for more than 0.30 s",
+  "required_state": {
+    "fsm_id": 501,
+    "fsm_mode": 0
+  },
+  "samples": [
+    {
+      "command": {
+        "omega": 0.025,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.021498219879779307,
+      "elapsed_s": 0.0023541189984825905,
+      "goal_distance_m": 1.0505060746939416,
+      "heading_error_deg": 166.60947283723024,
+      "lookahead": {
+        "x": 0.1712443507481568,
+        "y": 0.950449770048997
+      },
+      "map_pose": {
+        "x": 0.12081227153794044,
+        "y": 0.4885685745387285,
+        "yaw": -1.4458451208139904,
+        "yaw_deg": -82.84082325222427
+      },
+      "mode": "rotate",
+      "odom_age_s": 0.007738765998510644,
+      "odom_header_age_s": 0.260072027,
+      "path_age_s": 0.15390399299940327,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 1.0549980462491193,
+      "tf_age_s": 0.0
+    },
+    {
+      "command": {
+        "omega": 0.05,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02175319988727255,
+      "elapsed_s": 0.053311965999455424,
+      "goal_distance_m": 1.0508858299335795,
+      "heading_error_deg": 166.54623679345517,
+      "lookahead": {
+        "x": 0.1712443507481568,
+        "y": 0.950449770048997
+      },
+      "map_pose": {
+        "x": 0.12071688347553139,
+        "y": 0.48820098901896064,
+        "yaw": -1.4448595625395255,
+        "yaw_deg": -82.78435492263323
+      },
+      "mode": "rotate",
+      "odom_age_s": 0.002885828998842044,
+      "odom_header_age_s": 0.210839293,
+      "path_age_s": 0.2035981000008178,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 1.0549980462491193,
+      "tf_age_s": 0.0
+    },
+    {
+      "command": {
+        "omega": 0.07500000000000001,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.02175319988727255,
+      "elapsed_s": 0.10259726699950988,
+      "goal_distance_m": 1.0508858299335795,
+      "heading_error_deg": 166.54623679345517,
+      "lookahead": {
+        "x": 0.1712443507481568,
+        "y": 0.950449770048997
+      },
+      "map_pose": {
+        "x": 0.12071688347553139,
+        "y": 0.48820098901896064,
+        "yaw": -1.4448595625395255,
+        "yaw_deg": -82.78435492263323
+      },
+      "mode": "rotate",
+      "odom_age_s": 0.052171129998896504,
+      "odom_header_age_s": 0.260105951,
+      "path_age_s": 0.25179666899930453,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 1.0549980462491193,
+      "tf_age_s": 0.0
+    }
+  ],
+  "schema_version": 2,
+  "scope": "supervised_continuous_nav2_path",
+  "started_at_utc": "2026-07-31T08:33:23.994828+00:00",
+  "status": "aborted",
+  "topics": {
+    "odom": "/g1/lio/odom",
+    "planner": "/compute_path_to_pose",
+    "ready": "/g1/navigation/planning_ready"
+  }
+}

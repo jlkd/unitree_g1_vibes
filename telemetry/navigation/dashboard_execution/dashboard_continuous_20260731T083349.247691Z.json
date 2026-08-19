@@ -1,0 +1,52 @@
+{
+  "ended_at_utc": "2026-07-31T08:33:56.296646+00:00",
+  "fsm_samples": [],
+  "goal": {
+    "x": 0.39,
+    "y": 1.504,
+    "yaw": 1.308996939
+  },
+  "interface": "eno2",
+  "max_duration_s": 120.0,
+  "mission_start": {
+    "x": 0.119222518,
+    "y": 0.490027163,
+    "yaw": -1.445030878
+  },
+  "path_updates": [],
+  "policy": {
+    "angular_accel_limit_rad_s2": 0.5,
+    "background_replan_period_s": 0.75,
+    "control_hz": 20.0,
+    "final_yaw_blend_distance_m": 0.45,
+    "final_yaw_position_exit_m": 0.15,
+    "goal_position_tolerance_m": 0.1,
+    "goal_yaw_tolerance_deg": 10.0,
+    "lateral_velocity_enabled": false,
+    "linear_accel_limit_mps2": 0.12,
+    "lookahead_m": 0.45,
+    "max_final_yaw_omega_rad_s": 0.15,
+    "max_forward_mps": 0.2,
+    "max_rotate_omega_rad_s": 0.25,
+    "max_track_omega_rad_s": 0.18,
+    "min_track_forward_mps": 0.2,
+    "planned_intermediate_stops": 0,
+    "rotate_enter_threshold_deg": 25.0,
+    "rotate_exit_threshold_deg": 10.0
+  },
+  "reason": "initial navigation gate timed out: ready=True, planner=True, path_error=no plan received",
+  "required_state": {
+    "fsm_id": 501,
+    "fsm_mode": 0
+  },
+  "samples": [],
+  "schema_version": 2,
+  "scope": "supervised_continuous_nav2_path",
+  "started_at_utc": "2026-07-31T08:33:49.293791+00:00",
+  "status": "aborted",
+  "topics": {
+    "odom": "/g1/lio/odom",
+    "planner": "/compute_path_to_pose",
+    "ready": "/g1/navigation/planning_ready"
+  }
+}

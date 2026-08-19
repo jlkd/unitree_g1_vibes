@@ -79,7 +79,11 @@ _state: Dict[str, Any] = {
 # ---------------------------------------------------------------------------
 
 
-def _rx_realsense(stop: threading.Event) -> None:  # pragma: no cover – HW req.
+def _rx_realsense(stop: threading.Event, iface: str = "eno2") -> None:  # pragma: no cover – HW req.
+    """Receive the RGB stream that Unitree's own `videohub_pc4` service already
+    multicasts to 230.1.1.1:1720 (confirmed live on this G1-Edu — see
+    g1_reference.md). There is no depth in that stream, so the right half of
+    the combo image stays a placeholder until a depth source is wired up."""
     try:
         import gi  # type: ignore
 
@@ -90,56 +94,51 @@ def _rx_realsense(stop: threading.Event) -> None:  # pragma: no cover – HW req
         import numpy as np  # pylint: disable=import-error
         import cv2  # type: ignore
 
-        RGB_PORT, DEPTH_PORT, WIDTH, HEIGHT, FPS = 5600, 5602, 640, 480, 30
-
-        def _build_sink(port: int, payload: int) -> tuple[Any, Any]:
-            pipeline = Gst.parse_launch(
-                f"udpsrc port={port} caps=application/x-rtp,media=video,encoding-name=H264,payload={payload} ! "
-                "rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGR ! "
-                "appsink name=sink emit-signals=true sync=false drop=true"
-            )
-            sink = pipeline.get_by_name("sink")
-            return sink, pipeline
+        MCAST_ADDR, MCAST_PORT, WIDTH, HEIGHT, FPS = "230.1.1.1", 1720, 640, 480, 15
 
         Gst.init(None)
 
-        rgb_sink, rgb_pipe = _build_sink(RGB_PORT, 96)
-        d_sink, d_pipe = _build_sink(DEPTH_PORT, 97)
+        pipeline = Gst.parse_launch(
+            f"udpsrc address={MCAST_ADDR} port={MCAST_PORT} multicast-iface={iface} auto-multicast=true "
+            "caps=application/x-rtp,media=video,encoding-name=H264,payload=96,clock-rate=90000 ! "
+            "rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGR ! "
+            "appsink name=sink emit-signals=true sync=false drop=true"
+        )
+        sink = pipeline.get_by_name("sink")
+        pipeline.set_state(Gst.State.PLAYING)
 
-        for p in (rgb_pipe, d_pipe):
-            p.set_state(Gst.State.PLAYING)
+        depth_placeholder = np.full((HEIGHT, WIDTH, 3), 60, dtype=np.uint8)
+        cv2.putText(depth_placeholder, "No depth source", (140, 240), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (180, 180, 180), 2)
 
         last = time.perf_counter()
 
         while not stop.is_set():
-            sample_rgb = rgb_sink.emit("try-pull-sample", Gst.SECOND // FPS)
-            sample_d = d_sink.emit("try-pull-sample", Gst.SECOND // FPS)
+            sample_rgb = sink.emit("try-pull-sample", Gst.SECOND // FPS)
 
-            if not sample_rgb or not sample_d:
-                time.sleep(0.005)
+            if not sample_rgb:
+                time.sleep(0.01)
                 continue
 
             buf_rgb = sample_rgb.get_buffer()
-            buf_d = sample_d.get_buffer()
+            caps = sample_rgb.get_caps().get_structure(0)
+            w, h = caps.get_value("width"), caps.get_value("height")
 
             rgb = np.frombuffer(buf_rgb.extract_dup(0, buf_rgb.get_size()), dtype=np.uint8)
-            rgb = rgb.reshape((HEIGHT, WIDTH, 3))
+            rgb = rgb.reshape((h, w, 3))
+            if (w, h) != (WIDTH, HEIGHT):
+                rgb = cv2.resize(rgb, (WIDTH, HEIGHT))
 
-            depth_bgr = np.frombuffer(buf_d.extract_dup(0, buf_d.get_size()), dtype=np.uint8)
-            depth_bgr = depth_bgr.reshape((HEIGHT, WIDTH, 3))
-
-            combo = cv2.hconcat([rgb, depth_bgr])
+            combo = cv2.hconcat([rgb, depth_placeholder])
 
             fps = 1.0 / (time.perf_counter() - last)
             last = time.perf_counter()
-            cv2.putText(combo, f"RGB+Depth  {fps:5.1f} FPS", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
+            cv2.putText(combo, f"RGB (videohub_pc4)  {fps:5.1f} FPS", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
 
             with _state_lock:
                 _state["rgbd"] = combo
 
         # Tear-down ------------------------------------------------------
-        for p in (rgb_pipe, d_pipe):
-            p.set_state(Gst.State.NULL)
+        pipeline.set_state(Gst.State.NULL)
 
     except Exception as exc:  # pylint: disable=broad-except
         print("[run_geoff_stack] RealSense receiver disabled:", exc, file=sys.stderr)
@@ -384,7 +383,7 @@ def main() -> None:  # noqa: D401
 
     # ------------------------------------------------  start background jobs
     workers = [
-        ("RealSense", threading.Thread(target=_rx_realsense, args=(stop,), daemon=True)),
+        ("RealSense", threading.Thread(target=_rx_realsense, args=(stop, args.iface), daemon=True)),
         ("SLAM", threading.Thread(target=_run_slam, args=(stop,), daemon=True)),
         ("G1", threading.Thread(target=_keyboard_thread, args=(stop, args.iface), daemon=True)),
     ]

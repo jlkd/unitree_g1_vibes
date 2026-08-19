@@ -38,13 +38,18 @@ import numpy as np
 
 
 def _load_lib():
-    for name in (
+    names = (
         "liblivox_lidar_sdk_shared.so",
         "liblivox_lidar_sdk.so",
         "livox_lidar_sdk.dll",  # Windows
-    ):
+    )
+    repo_build = Path(__file__).resolve().parent / "livox-SDK2" / "build" / "sdk_core"
+    candidates = [repo_build / name for name in names]
+    candidates.extend(Path(name) for name in names)
+
+    for candidate in candidates:
         try:
-            return _C.cdll.LoadLibrary(name)
+            return _C.cdll.LoadLibrary(str(candidate))
         except OSError:
             continue
     raise OSError(
@@ -143,6 +148,7 @@ class Livox2:
     def __init__(self, config_path: str | Path, host_ip: str,
                  *, frame_time: float = 0.20, frame_packets: int = 120):
         self._config_path = os.fspath(config_path).encode()
+        self._verbose = os.environ.get("LIVOX_VERBOSE", "0").lower() in {"1", "true", "yes"}
 
         if not _lib.LivoxLidarSdkInit(self._config_path, host_ip.encode(), None):
             raise RuntimeError("LivoxLidarSdkInit failed – check config path & JSON")
@@ -191,23 +197,20 @@ class Livox2:
             return
 
         if pkt.data_type == 1:  # Cartesian High
-            _Arr = _CartesianHighPoint * n
-            points = _C.cast(pkt.data, POINTER(_Arr)).contents
-            arr = np.ctypeslib.as_array(points)
+            dtype = np.dtype(
+                [("x", "<i4"), ("y", "<i4"), ("z", "<i4"), ("reflectivity", "u1"), ("tag", "u1")]
+            )
+            address = _C.addressof(pkt) + _LivoxLidarEthernetPacket.data.offset
+            raw = _C.string_at(address, n * dtype.itemsize)
+            arr = np.frombuffer(raw, dtype=dtype, count=n)
             xyz = np.stack((arr["x"], arr["y"], arr["z"]), axis=1).astype(np.float32) / 1000.0
         elif pkt.data_type == 2:  # Cartesian Low (int16, cm)
-            class _LowPoint(_C.Structure):
-                _fields_ = [
-                    ("x", _C.c_int16),
-                    ("y", _C.c_int16),
-                    ("z", _C.c_int16),
-                    ("reflectivity", c_uint8),
-                    ("tag", c_uint8),
-                ]
-
-            _ArrL = _LowPoint * n
-            pts = _C.cast(pkt.data, POINTER(_ArrL)).contents
-            arr = np.ctypeslib.as_array(pts)
+            dtype = np.dtype(
+                [("x", "<i2"), ("y", "<i2"), ("z", "<i2"), ("reflectivity", "u1"), ("tag", "u1")]
+            )
+            address = _C.addressof(pkt) + _LivoxLidarEthernetPacket.data.offset
+            raw = _C.string_at(address, n * dtype.itemsize)
+            arr = np.frombuffer(raw, dtype=dtype, count=n)
             xyz = np.stack((arr["x"], arr["y"], arr["z"]), axis=1).astype(np.float32) / 100.0
         else:
             return
@@ -249,7 +252,8 @@ class Livox2:
             except Exception as exc:
                 print("Exception in handle_points:", exc, file=sys.stderr)
 
-            print(f"[Livox2] frame {frame_xyz.shape[0]} pts  (Δt={elapsed*1000:.1f} ms)")
+            if self._verbose:
+                print(f"[Livox2] frame {frame_xyz.shape[0]} pts  (Δt={elapsed*1000:.1f} ms)")
 
             buf = []
             last_t = now

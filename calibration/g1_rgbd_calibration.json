@@ -1,0 +1,42 @@
+{
+  "schema": "g1-rgbd-base-stabilized-calibration-v2",
+  "frame": "base_stabilized: pelvis origin, yaw follows robot heading, X/Y horizontal, Z gravity-up",
+  "correction_mode": "z_only_height",
+  "translation_m": [
+    0.0,
+    0.0,
+    0.0279
+  ],
+  "source_measurement": "Z-only upper-lid height correction confirmed by operator on 2026-07-23; gravity-aligned X/Y are intentionally unchanged",
+  "source_uncorrected_xyz_m": [
+    0.4894,
+    0.0225,
+    0.1986
+  ],
+  "source_measured_xyz_m": [
+    0.478,
+    0.03,
+    0.23
+  ],
+  "source_measurement_details": {
+    "rough_cup_center_forward_x_m": 0.478,
+    "accepted_cup_center_lateral_y_range_m": [
+      0.02,
+      0.035
+    ],
+    "accepted_upper_lid_z_range_m": [
+      0.22,
+      0.23
+    ],
+    "rough_table_near_edge_distance_m": 0.31,
+    "cup_diameter_m": 0.09,
+    "coordinate_target": "cup center in X/Y and upper-lid metric surface point in Z",
+    "applied_correction_axes": [
+      "z"
+    ]
+  },
+  "status": "Z_ONLY user-confirmed height offset: X/Y remain gravity-aligned and unfitted; expected center Y is about +0.020 to +0.035 m; validate repeatability before deployment",
+  "operator_measurement_uncertainty_m": 0.02,
+  "created_date": "2026-07-23",
+  "updated_date": "2026-07-23"
+}

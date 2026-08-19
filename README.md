@@ -14,6 +14,34 @@
   <img src="docs/geoff-stack.png" alt="Geoff-Stack GUI screenshot" width="720"/>
 </p>
 
+## Passive expert recording
+
+For manual reach/hold/lift demonstrations, use the standalone read-only
+recorder instead of the command-producing Geoff GUI:
+
+```bash
+source activate.sh
+python3 g1_expert_recorder.py --iface eno2
+```
+
+It subscribes only to `rt/lowstate`, displays all 29 joints, and saves
+crash-recoverable JSONL plus an arms-only NPZ training export. It never changes
+the robot mode. Whole-body Zero Torque requires a correctly supported robot;
+see [EXPERT_RECORDER.md](EXPERT_RECORDER.md) before collection.
+
+## Experimental settled-endpoint navigation
+
+The supervised, short-range FAST-LIO goal follower is documented in
+[G1_RECEDING_RELATIVE_GOAL_FOLLOWER.md](G1_RECEDING_RELATIVE_GOAL_FOLLOWER.md).
+It is dry-run by default, does not change the robot mode, and is not yet a
+map-click or obstacle-avoidance controller.
+
+The follow-on diagonal gate is documented in
+[G1_ROTATE_ADVANCE_GOAL_FOLLOWER.md](G1_ROTATE_ADVANCE_GOAL_FOLLOWER.md). It
+uses separated yaw-only and forward-only pulses, with a complete stop and
+settled FAST-LIO measurement after each pulse. It deliberately sends no
+lateral velocity.
+
 ---
 
 # Human's note:

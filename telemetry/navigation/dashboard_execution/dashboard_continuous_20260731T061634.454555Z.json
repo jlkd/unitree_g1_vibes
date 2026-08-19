@@ -1,0 +1,115 @@
+{
+  "ended_at_utc": "2026-07-31T06:16:38.493807+00:00",
+  "fsm_samples": [
+    {
+      "elapsed_s": 0.00014639299843111075,
+      "fsm_id": 501,
+      "fsm_mode": 0
+    }
+  ],
+  "goal": {
+    "x": -0.012,
+    "y": 1.004,
+    "yaw": 1.603957583
+  },
+  "initial_map_pose": {
+    "x": 0.06567809035466689,
+    "y": 0.38509675707463464,
+    "yaw": 1.8518757221794457
+  },
+  "interface": "eno2",
+  "max_duration_s": 120.0,
+  "mission_start": {
+    "x": 0.015069691,
+    "y": 0.073347957,
+    "yaw": 0.003916874
+  },
+  "path_updates": [],
+  "policy": {
+    "angular_accel_limit_rad_s2": 0.5,
+    "background_replan_period_s": 0.75,
+    "control_hz": 20.0,
+    "goal_position_tolerance_m": 0.1,
+    "goal_yaw_tolerance_deg": 10.0,
+    "lateral_velocity_enabled": false,
+    "linear_accel_limit_mps2": 0.12,
+    "lookahead_m": 0.45,
+    "max_forward_mps": 0.2,
+    "max_rotate_omega_rad_s": 0.25,
+    "max_track_omega_rad_s": 0.18,
+    "planned_intermediate_stops": 0
+  },
+  "post_stop_samples": [],
+  "reason": "failed to create timer: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/guard_condition.c:67",
+  "required_state": {
+    "fsm_id": 501,
+    "fsm_mode": 0
+  },
+  "samples": [
+    {
+      "command": {
+        "omega": -0.025,
+        "vx": 0.006,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.011036451985190956,
+      "elapsed_s": 0.00014639299843111075,
+      "goal_distance_m": 0.6237588555080253,
+      "heading_error_deg": -12.8838271233009,
+      "lookahead": {
+        "x": 0.03985893350605402,
+        "y": 0.8439124724146687
+      },
+      "map_pose": {
+        "x": 0.06567809035466689,
+        "y": 0.38509675707463464,
+        "yaw": 1.8518757221794457,
+        "yaw_deg": 106.10466306362362
+      },
+      "mode": "track",
+      "odom_age_s": 0.026280959998985054,
+      "path_age_s": 0.005523916999663925,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.6037386525607511,
+      "tf_age_s": 1.619625624
+    },
+    {
+      "command": {
+        "omega": -0.05,
+        "vx": 0.012,
+        "vy": 0.0
+      },
+      "cross_track_m": 0.011036451985190956,
+      "elapsed_s": 0.05013432799751172,
+      "goal_distance_m": 0.6237588555080253,
+      "heading_error_deg": -12.8838271233009,
+      "lookahead": {
+        "x": 0.03985893350605402,
+        "y": 0.8439124724146687
+      },
+      "map_pose": {
+        "x": 0.06567809035466689,
+        "y": 0.38509675707463464,
+        "yaw": 1.8518757221794457,
+        "yaw_deg": 106.10466306362362
+      },
+      "mode": "track",
+      "odom_age_s": 0.07626889499806566,
+      "path_age_s": 0.05386718999943696,
+      "path_version": 1,
+      "plan_pending": false,
+      "remaining_path_m": 0.6037386525607511,
+      "tf_age_s": 1.669791287
+    }
+  ],
+  "schema_version": 2,
+  "scope": "supervised_continuous_nav2_path",
+  "started_at_utc": "2026-07-31T06:16:34.493846+00:00",
+  "status": "aborted",
+  "topics": {
+    "odom": "/g1/lio/odom",
+    "planner": "/compute_path_to_pose",
+    "ready": "/g1/navigation/planning_ready"
+  }
+}

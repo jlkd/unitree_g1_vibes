@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_trace": "/home/jykd/unitree_g1_vibes/telemetry/navigation/live_receding_forward025_marked_20260730_a2.json",
+  "measurement_method": "operator floor marks at the midpoint between the ankles",
+  "target": {
+    "forward_m": 0.25,
+    "left_m": 0.0
+  },
+  "fast_lio_last_settled": {
+    "forward_m": 0.2272791267,
+    "left_m": -0.0803238323,
+    "straight_line_m": 0.2410554282,
+    "yaw_change_deg": -9.873
+  },
+  "manual_measurement": {
+    "forward_m_approx": 0.23,
+    "right_m_range": [0.06, 0.08],
+    "straight_line_m_range": [0.23, 0.24]
+  },
+  "assessment": "Manual and FAST-LIO displacement agree within the precision of the floor measurement. The controller stopped at its six-action bound because lateral error remained above its 0.07 m goal tolerance."
+}

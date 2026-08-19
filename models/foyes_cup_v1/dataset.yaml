@@ -1,0 +1,5 @@
+path: /home/pzy/project/g1-manipulation-challenge/datasets/cup_yolo
+train: images/train
+val: images/val
+names:
+  0: foyes_cup
