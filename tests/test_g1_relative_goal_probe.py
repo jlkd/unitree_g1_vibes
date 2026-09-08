@@ -80,6 +80,19 @@ def test_tracker_requires_exact_frames_finite_pose_and_rejects_jumps():
     assert "yaw jump" in tracker.fatal_error
 
 
+def test_tracker_allows_a_narrow_caller_specific_pose_jump_limit():
+    tracker = goal.OdomTracker(max_pose_jump_m=0.15)
+    tracker.accept(odom_message(stamp=1), 0.0)
+    tracker.accept(odom_message(x=0.104, stamp=2), 0.1)
+
+    assert tracker.fatal_error is None
+    assert tracker.latest is not None
+    assert tracker.latest.x == pytest.approx(0.104)
+
+    tracker.accept(odom_message(x=0.26, stamp=3), 0.2)
+    assert "exceeds 0.15 m" in tracker.fatal_error
+
+
 class FakeClock:
     def __init__(self):
         self.now = 0.0

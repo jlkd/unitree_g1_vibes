@@ -1,0 +1,155 @@
+diff --git a/sdk_core/CMakeLists.txt b/sdk_core/CMakeLists.txt
+index e2300de3fc950e89a851aa961b0b6abd6c10ed31..08d613fc2ae9298ae127d499ae579fe1da6fb272 100644
+--- a/sdk_core/CMakeLists.txt
++++ b/sdk_core/CMakeLists.txt
+@@ -1,5 +1,11 @@
+ cmake_minimum_required(VERSION 3.0)
+ 
++# ROS 2 Humble already loads the system spdlog shared library.  Livox-SDK2's
++# bundled header-only spdlog 1.3 exports the same C++ symbols with a different
++# ABI, which can crash when the two implementations are loaded into one
++# process.  Compile the SDK against the same system spdlog instead.
++find_package(spdlog 1.9 REQUIRED)
++
+ set(SDK_LIBRARY_STATIC livox_lidar_sdk_static)
+ set(SDK_LIBRARY_SHARED livox_lidar_sdk_shared)
+ 
+@@ -32,17 +38,17 @@ target_compile_options(${SDK_LIBRARY_STATIC}
+         PRIVATE $<$<CXX_COMPILER_ID:GNU>:-Wall>#-Wno-c++11-long-long>
+         PRIVATE $<$<CXX_COMPILER_ID:AppleClang>:-Wno-unknown-pragmas -Wall -Werror -Wno-c++11-long-long>
+         PRIVATE $<$<CXX_COMPILER_ID:Clang>:-Wno-unknown-pragmas -Wall -Werror -Wno-c++11-long-long>
++        PRIVATE "-iquote${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty"
+         )
+ 
+ target_compile_options(${SDK_LIBRARY_SHARED}
+         PRIVATE $<$<CXX_COMPILER_ID:GNU>:-Wall>#-Wno-c++11-long-long>
+         PRIVATE $<$<CXX_COMPILER_ID:AppleClang>:-Wno-unknown-pragmas -Wall -Werror -Wno-c++11-long-long>
+         PRIVATE $<$<CXX_COMPILER_ID:Clang>:-Wno-unknown-pragmas -Wall -Werror -Wno-c++11-long-long>
++        PRIVATE "-iquote${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty"
+         )
+ 
+ set(LIVOX_PRIVATE_INCLUDE_DIR 
+-        ../3rdparty 
+-        ../3rdparty/spdlog 
+         .
+         )
+ set(LIVOX_PUBLIC_INCLUDE_DIR 
+@@ -137,6 +143,9 @@ target_sources(${SDK_LIBRARY_SHARED}
+         ${LIVOX_SOURCES}
+         )
+ 
++target_link_libraries(${SDK_LIBRARY_STATIC} PUBLIC spdlog::spdlog)
++target_link_libraries(${SDK_LIBRARY_SHARED} PUBLIC spdlog::spdlog)
++
+ install(TARGETS ${SDK_LIBRARY_STATIC} ${SDK_LIBRARY_SHARED}
+         PUBLIC_HEADER DESTINATION include
+         ARCHIVE DESTINATION lib
+diff --git a/sdk_core/base/logging.cpp b/sdk_core/base/logging.cpp
+index 4fdd7b0836a336a39e72055fb9a1e68e98211e22..3048e1580a382b159c9ec478b90d56edb994c78c 100644
+--- a/sdk_core/base/logging.cpp
++++ b/sdk_core/base/logging.cpp
+@@ -27,11 +27,14 @@
+ std::shared_ptr<spdlog::logger> logger = NULL;
+ bool is_save_log_file = false;
+ bool is_console_log_enable = true;
++namespace {
++constexpr char kLivoxLoggerName[] = "livox_sdk2";
++}
+ 
+ void InitLogger() {
+ 
+-  if (spdlog::get("console") != nullptr) {
+-    logger = spdlog::get("console");
++  if (spdlog::get(kLivoxLoggerName) != nullptr) {
++    logger = spdlog::get(kLivoxLoggerName);
+     return;
+   }
+ 
+@@ -48,12 +51,16 @@ void InitLogger() {
+     sinkList.push_back(rotateSink);
+   }
+ 
+-  logger = std::make_shared<spdlog::logger>("console", begin(sinkList), end(sinkList));
++  logger = std::make_shared<spdlog::logger>(kLivoxLoggerName, begin(sinkList), end(sinkList));
+   spdlog::register_logger(logger);
+   logger->set_level(spdlog::level::debug);
+   logger->flush_on(spdlog::level::debug);
+ }
+ 
+ void UninitLogger() {
+-  spdlog::drop_all();
+-}
+\ No newline at end of file
++  if (logger != nullptr) {
++    logger->flush();
++    spdlog::drop(kLivoxLoggerName);
++    logger.reset();
++  }
++}
+diff --git a/sdk_core/base/logging.h b/sdk_core/base/logging.h
+index 40c30e7ab6042b948575eea2a459588daa06ea61..5754871e353de45737861f56e228eef5a9edd9d6 100644
+--- a/sdk_core/base/logging.h
++++ b/sdk_core/base/logging.h
+@@ -24,9 +24,9 @@
+ 
+ #ifndef LIVOX_LOGGING_H_
+ #define LIVOX_LOGGING_H_
+-#include "spdlog/spdlog.h"
+-#include "spdlog/sinks/stdout_color_sinks.h"
+-#include "spdlog/sinks/rotating_file_sink.h"
++#include <spdlog/spdlog.h>
++#include <spdlog/sinks/stdout_color_sinks.h>
++#include <spdlog/sinks/rotating_file_sink.h>
+ 
+ #ifdef _WIN32
+ #define __FILENAME__ (strrchr(__FILE__, '\\') ? (strrchr(__FILE__, '\\') + 1):__FILE__)
+diff --git a/sdk_core/command_handler/command_impl.cpp b/sdk_core/command_handler/command_impl.cpp
+index d45391b5a26e7a1e9e49d82269034424052f7e07..c74202f4ef833d878aeb0fc638186c9d5277311d 100644
+--- a/sdk_core/command_handler/command_impl.cpp
++++ b/sdk_core/command_handler/command_impl.cpp
+@@ -27,7 +27,7 @@
+ #include "livox_lidar_def.h"
+ #include "general_command_handler.h"
+ #include "debug_point_cloud_handler/debug_point_cloud_manager.h"
+-#include "spdlog/fmt/fmt.h"
++#include <spdlog/fmt/fmt.h>
+ 
+ #include "base/logging.h"
+ #include "comm/protocol.h"
+@@ -863,4 +863,3 @@ livox_status CommandImpl::SendSingleControlCommand(uint32_t handle,
+ 
+ }  // namespace livox
+ } // namespace lidar
+-
+diff --git a/sdk_core/debug_point_cloud_handler/debug_point_cloud_handler.cpp b/sdk_core/debug_point_cloud_handler/debug_point_cloud_handler.cpp
+index 3e94807c96531e9a36df29c2ded122c50369a82f..276c6bfd964fbcc240400604dfa5c2752b11ec22 100644
+--- a/sdk_core/debug_point_cloud_handler/debug_point_cloud_handler.cpp
++++ b/sdk_core/debug_point_cloud_handler/debug_point_cloud_handler.cpp
+@@ -25,7 +25,7 @@
+ #include "debug_point_cloud_handler.h"
+ 
+ #include "FastCRC/FastCRC.h"
+-#include "spdlog/fmt/fmt.h"
++#include <spdlog/fmt/fmt.h>
+ 
+ #include <algorithm>
+ #include <iostream>
+diff --git a/sdk_core/debug_point_cloud_handler/debug_point_cloud_manager.cpp b/sdk_core/debug_point_cloud_handler/debug_point_cloud_manager.cpp
+index 9e5745c099cfa64f55fb055575f46f03949b0687..a2aadd4540a40a8acd2efe2d41ab8ddf95be10b3 100644
+--- a/sdk_core/debug_point_cloud_handler/debug_point_cloud_manager.cpp
++++ b/sdk_core/debug_point_cloud_handler/debug_point_cloud_manager.cpp
+@@ -1,6 +1,6 @@
+ #include "debug_point_cloud_manager.h"
+ 
+-#include "spdlog/fmt/fmt.h"
++#include <spdlog/fmt/fmt.h>
+ 
+ #include <iostream>
+ #include <cstdio>
+@@ -60,4 +60,4 @@ bool DebugPointCloudManager::SetStorePath(std::string path) {
+ 
+ 
+ } // namespace lidar
+-}  // namespace livox
+\ No newline at end of file
++}  // namespace livox

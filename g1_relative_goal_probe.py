@@ -233,7 +233,17 @@ def require_running_fsm(client: Any) -> tuple[int, int]:
 class OdomTracker:
     """Validate the exact normalized odometry contract and retain one sample."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        max_pose_jump_m: float = MAX_POSE_JUMP_M,
+        max_yaw_jump_rad: float = MAX_YAW_JUMP_RAD,
+    ) -> None:
+        limits = (float(max_pose_jump_m), float(max_yaw_jump_rad))
+        if not all(math.isfinite(value) and value > 0.0 for value in limits):
+            raise ValueError("odometry jump limits must be finite and positive")
+        self.max_pose_jump_m = limits[0]
+        self.max_yaw_jump_rad = limits[1]
         self.latest: Optional[Pose2D] = None
         self.fatal_error: Optional[str] = None
         self._sequence = 0
@@ -283,15 +293,15 @@ class OdomTracker:
                     raise ValueError("odometry timestamp did not increase")
                 translation_jump = math.hypot(values[0] - previous.x, values[1] - previous.y)
                 yaw_jump = abs(wrap_angle(yaw - previous.yaw))
-                if translation_jump > MAX_POSE_JUMP_M:
+                if translation_jump > self.max_pose_jump_m:
                     raise ValueError(
                         f"odometry pose jump {translation_jump:.3f} m exceeds "
-                        f"{MAX_POSE_JUMP_M:.2f} m"
+                        f"{self.max_pose_jump_m:.2f} m"
                     )
-                if yaw_jump > MAX_YAW_JUMP_RAD:
+                if yaw_jump > self.max_yaw_jump_rad:
                     raise ValueError(
                         f"odometry yaw jump {math.degrees(yaw_jump):.1f} deg exceeds "
-                        f"{math.degrees(MAX_YAW_JUMP_RAD):.0f} deg"
+                        f"{math.degrees(self.max_yaw_jump_rad):.0f} deg"
                     )
             self._sequence += 1
             self.latest = Pose2D(
