@@ -1,4 +1,7 @@
-# Geoff-Stack 🚀 — Unified Control & Perception for the Unitree G-1
+﻿# Geoff-Stack 🚀 — Unified Control & Perception for the Unitree G-1
+
+> **来源与分工**：本仓库基于 Sentdex 的 unitree_g1_vibes（Geoff-Stack）二次开发，上游代码与 UI 框架版权归原作者，保留其 LICENSE。本人新增或改写的部分：杯子检测与米制坐标窗口、专家示范记录器、传感器台架一键启动（sensors_up.sh）、FAST-LIO / KISS-ICP 联调修复、G1 关节角读取工具。仓库中的 IP 与网卡名已替换为占位符。
+
 
 `run_geoff_gui.py` is the **single entry-point** that welds together *all* helper scripts in this repository into one cohesive, operator-friendly user interface.  This README gives you the 30 000 ft view first, then dives into each building-block so you can tweak, extend or debug the stack with confidence.
 
@@ -135,7 +138,7 @@ On-board **`jetson_realsense_stream.py`** encodes the two 640×480@30 FPS stream
 
 ```cron
 @reboot /usr/bin/python3 ~/jetson_realsense_stream.py \
-        --client-ip 192.168.123.222  --width 640 --height 480 --fps 30
+        --client-ip <JETSON_IP>  --width 640 --height 480 --fps 30
 ```
 
 The laptop side builds two small GStreamer pipelines (see `receive_realsense_gst.py`) and converts the buffers into NumPy arrays.
