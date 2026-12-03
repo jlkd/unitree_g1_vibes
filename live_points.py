@@ -1,7 +1,7 @@
-"""Live point-cloud viewer for a Livox MID-360 (or any Livox unit).
+﻿"""Live point-cloud viewer for a Livox MID-360 (or any Livox unit).
 
 This script is intentionally *simpler* than :pymod:`live_slam`.  It just shows
-the raw point-cloud streaming off the sensor – no motion estimation, no SLAM.
+the raw point-cloud streaming off the sensor 鈥?no motion estimation, no SLAM.
 
 Running this first is a great way to verify that
 
@@ -53,7 +53,7 @@ if MOUNT not in {"normal", "upside_down"}:
 if os.environ.get("LIVOX_OPEN3D_DEVICE", "cpu").lower() != "cuda":
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
-import numpy as np  # after env check – avoids unused import earlier
+import numpy as np  # after env check 鈥?avoids unused import earlier
 import open3d as o3d
 
 # ---------------------------------------------------------------------------
@@ -64,8 +64,8 @@ try:
     from livox2_python import Livox2 as _Livox
 
     _SDK2 = True
-except Exception as _e:  # pragma: no cover – SDK2 not present / not built
-    print("[INFO] livox2_python unavailable (", _e, ") – falling back to SDK1.")
+except Exception as _e:  # pragma: no cover 鈥?SDK2 not present / not built
+    print("[INFO] livox2_python unavailable (", _e, ") 鈥?falling back to SDK1.")
     from livox_python import Livox as _Livox
 
     _SDK2 = False
@@ -82,22 +82,22 @@ class _Viewer:
     def __init__(self):
         self._vis = o3d.visualization.Visualizer()
         if not self._vis.create_window(
-            window_name="Livox – live point-cloud", width=1280, height=720
+            window_name="Livox 鈥?live point-cloud", width=1280, height=720
         ):
             raise RuntimeError("Open3D could not create the point-cloud window")
 
         # We keep a *ring-buffer* of the most recent N frames and visualise
-        # the *union*.  This removes the distracting “blinking” that occurs
+        # the *union*.  This removes the distracting 鈥渂linking鈥?that occurs
         # when each new sparse MID-360 scan entirely replaces the previous
         # one.
         self._frames: list[np.ndarray] = []
-        self._max_frames = 15  # ≈0.75 s @ 20 Hz – tune to taste
+        self._max_frames = 15  # 鈮?.75 s @ 20 Hz 鈥?tune to taste
 
         self._pcd = o3d.geometry.PointCloud()
         self._vis.add_geometry(self._pcd)
 
         # Static coordinate frame at the LiDAR origin so you always know where
-        # “the robot” (sensor) is and which way its local XYZ axes point.
+        # 鈥渢he robot鈥?(sensor) is and which way its local XYZ axes point.
         origin_frame = o3d.geometry.TriangleMesh.create_coordinate_frame(size=0.3)
         if MOUNT == "upside_down":
             R180 = np.diag([1.0, -1.0, -1.0, 1.0])
@@ -149,7 +149,7 @@ class LiveViewer(_Livox):
         # first and gracefully fall back if the signature does not match.
         try:
             if _SDK2:
-                super().__init__("mid360_config.json", host_ip="192.168.123.222")  # type: ignore[arg-type]
+                super().__init__("mid360_config.json", host_ip="<ROBOT_LAN_IP>")  # type: ignore[arg-type]
             else:
                 super().__init__()  # SDK1 has no required arguments
         except BaseException:
@@ -157,16 +157,16 @@ class LiveViewer(_Livox):
             raise
 
     # ------------------------------------------------------------------
-    # Callback from SDK base-class – runs in *background* thread(s)
+    # Callback from SDK base-class 鈥?runs in *background* thread(s)
     # ------------------------------------------------------------------
 
     def handle_points(self, xyz: np.ndarray):  # noqa: D401 (imperative mood)
         # Apply mount orientation correction if needed
         if MOUNT == "upside_down":
-            # 180° rotation around the X axis: (x, y, z) -> (x, -y, -z)
+            # 180掳 rotation around the X axis: (x, y, z) -> (x, -y, -z)
             xyz = xyz * np.array([1.0, -1.0, -1.0], dtype=xyz.dtype)
 
-        # Down-sample extremely dense frames for smoother rendering – 150 k pts/s
+        # Down-sample extremely dense frames for smoother rendering 鈥?150 k pts/s
         # is plenty for a preview.
         if xyz.shape[0] > 100_000:
             step = xyz.shape[0] // 100_000
@@ -182,11 +182,11 @@ class LiveViewer(_Livox):
 
 
 # ---------------------------------------------------------------------------
-# Main entry-point – standard Ctrl-C handling
+# Main entry-point 鈥?standard Ctrl-C handling
 # ---------------------------------------------------------------------------
 
 
-def main() -> None:  # pragma: no cover – manual demo script
+def main() -> None:  # pragma: no cover 鈥?manual demo script
     lidar = LiveViewer()
 
     stop = False

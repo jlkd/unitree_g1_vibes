@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Passive MID-360 SLAM map viewer using Qt5/pyqtgraph.
 
 This is the sensor-only counterpart to the map pane in ``run_geoff_gui.py``.
@@ -41,7 +41,7 @@ from pyqtgraph.Qt import QT_LIB, QtCore, QtWidgets
 
 
 REPO_DIR = Path(__file__).resolve().parent
-DEFAULT_HOST_IP = "192.168.123.222"
+DEFAULT_HOST_IP = "<ROBOT_LAN_IP>"
 
 
 def _iface_ipv4(iface: str) -> Optional[str]:
@@ -164,7 +164,7 @@ class MapWindow(QtWidgets.QMainWindow):
         self.ground_z: float | None = None
         self.pose_items: list[gl.GLLinePlotItem] = []
 
-        self.setWindowTitle("G1 MID-360 — Passive SLAM Map")
+        self.setWindowTitle("G1 MID-360 鈥?Passive SLAM Map")
         self.resize(1500, 850)
 
         splitter = QtWidgets.QSplitter(QtCore.Qt.Horizontal)
@@ -205,7 +205,7 @@ class MapWindow(QtWidgets.QMainWindow):
     def refresh(self) -> None:
         latest, frame_count, status, error = self.shared.snapshot()
         if error:
-            self.status_label.setText(f"ERROR — {error}")
+            self.status_label.setText(f"ERROR 鈥?{error}")
             self.status_label.setStyleSheet("color: #ff6666")
         else:
             self.status_label.setText(status)
@@ -228,7 +228,7 @@ class MapWindow(QtWidgets.QMainWindow):
         self._update_pose(pose, xyz_ui)
         self._update_occupancy(xyz_ui, pose)
         self.status_label.setText(
-            f"{status} — frame {frame_count:,}, map {xyz.shape[0]:,} points, "
+            f"{status} 鈥?frame {frame_count:,}, map {xyz.shape[0]:,} points, "
             f"display {xyz_ui.shape[0]:,}"
         )
 

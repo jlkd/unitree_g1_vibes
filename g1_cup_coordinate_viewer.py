@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Passive G1 RGB-D cup detector and static coordinate viewer.
 
 The viewer consumes Unitree's stock RGB multicast, metric Z16 depth from
@@ -42,7 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--iface", default="eno2")
     parser.add_argument("--rgb-group", default="230.1.1.1")
     parser.add_argument("--rgb-port", type=int, default=1720)
-    parser.add_argument("--depth-host", default="192.168.123.164")
+    parser.add_argument("--depth-host", default="<ROBOT_LAN_IP>")
     parser.add_argument("--depth-port", type=int, default=5604)
     parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     parser.add_argument(
@@ -184,14 +184,14 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
             self.depth = None
             if not args.demo:
                 self.rgb = camera.StreamState(
-                    "RGB — Unitree video_hub_pc4",
+                    "RGB 鈥?Unitree video_hub_pc4",
                     camera._rgb_description(args.iface, args.rgb_group, args.rgb_port),
                 )
                 self.rgb.start(Gst)
                 self.depth = backend.DepthReceiver(args.depth_host, args.depth_port, args.iface)
                 self.depth.start()
 
-            self.setWindowTitle("G1 Robust Cup RGB-D Coordinates — PASSIVE")
+            self.setWindowTitle("G1 Robust Cup RGB-D Coordinates 鈥?PASSIVE")
             self.resize(1780, 980)
             self.setStyleSheet("QMainWindow{background:#101318;color:#e6edf3}")
             root = QtWidgets.QSplitter(QtCore.Qt.Horizontal)
@@ -199,7 +199,7 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
 
             left = QtWidgets.QWidget()
             left_layout = QtWidgets.QVBoxLayout(left)
-            self.rgb_label = QtWidgets.QLabel("RGB — waiting")
+            self.rgb_label = QtWidgets.QLabel("RGB 鈥?waiting")
             self.rgb_label.setMinimumSize(720, 405)
             self.rgb_label.setAlignment(QtCore.Qt.AlignCenter)
             self.rgb_label.setStyleSheet(
@@ -262,7 +262,7 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
             )
             left_layout.addWidget(self.state_label, 2)
             banner = QtWidgets.QLabel(
-                "PASSIVE / STATIC VALIDATION — no locomotion or arm command publisher"
+                "PASSIVE / STATIC VALIDATION 鈥?no locomotion or arm command publisher"
             )
             banner.setAlignment(QtCore.Qt.AlignCenter)
             banner.setStyleSheet(
@@ -314,7 +314,7 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
             self.gl_view.addItem(self.cup_point)
             self.status = QtWidgets.QLabel("Starting")
             self.statusBar().addWidget(self.status, 1)
-            self.statusBar().addPermanentWidget(QtWidgets.QLabel("X red · Y green · Z blue"))
+            self.statusBar().addPermanentWidget(QtWidgets.QLabel("X red 路 Y green 路 Z blue"))
             self.timer = QtCore.QTimer(self)
             self.timer.setInterval(40)
             self.timer.timeout.connect(self.refresh)
@@ -409,7 +409,7 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
             self.record_status.setText(
                 f"{quality} n={summary['sample_count']} "
                 f"mean=({mean[0]:+.3f},{mean[1]:+.3f},{mean[2]:+.3f})m "
-                f"std=({std_mm[0]:.1f},{std_mm[1]:.1f},{std_mm[2]:.1f})mm · "
+                f"std=({std_mm[0]:.1f},{std_mm[1]:.1f},{std_mm[2]:.1f})mm 路 "
                 f"{session_dir}"
             )
 
@@ -649,19 +649,19 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
             else:
                 state, color = "RGB READY / CUP NOT DETECTED", "#d29922"
             waist = payload.get("waist_q_rad")
-            waist_text = "unavailable" if waist is None else "yaw {:+.2f}° · roll {:+.2f}° · pitch {:+.2f}°".format(*[math.degrees(v) for v in waist])
+            waist_text = "unavailable" if waist is None else "yaw {:+.2f}掳 路 roll {:+.2f}掳 路 pitch {:+.2f}掳".format(*[math.degrees(v) for v in waist])
             imu = payload.get("pelvis_imu_rpy_rad")
-            imu_text = "unavailable" if imu is None else "roll {:+.2f}° · pitch {:+.2f}° · yaw {:+.2f}°".format(*[math.degrees(v) for v in imu])
+            imu_text = "unavailable" if imu is None else "roll {:+.2f}掳 路 pitch {:+.2f}掳 路 yaw {:+.2f}掳".format(*[math.degrees(v) for v in imu])
             depth_text = (
-                f"connected · age {payload.get('depth_age_s', 0):.3f}s"
+                f"connected 路 age {payload.get('depth_age_s', 0):.3f}s"
                 if payload.get("depth_available")
                 else "waiting: " + html.escape(str(payload.get("depth_error") or "not connected"))
             )
             correction = payload.get("stabilized_calibration_translation_m")
             reference = payload.get("stabilized_calibration_reference_xyz_m")
             return (
-                f"<b style='color:{color}'>{state}</b> · stable frames {payload.get('stable_frames', 0)}<br>"
-                f"confidence <b>{target.get('confidence', 0.0):.3f}</b> · center_uv {target.get('center_uv')}<br><br>"
+                f"<b style='color:{color}'>{state}</b> 路 stable frames {payload.get('stable_frames', 0)}<br>"
+                f"confidence <b>{target.get('confidence', 0.0):.3f}</b> 路 center_uv {target.get('center_uv')}<br><br>"
                 f"<span style='color:#00d9ff'><b>cup @ camera_color_optical</b></span> "
                 f"(X right, Y down, Z forward)<br>{vector(camera_point)}<br><br>"
                 f"<span style='color:#ffc400'><b>cup @ pelvis/base_link</b></span> "
@@ -669,11 +669,11 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
                 f"<span style='color:#50ff8c'><b>cup @ base_stabilized</b></span> "
                 f"gravity-only, X/Y unfitted<br>{vector(uncorrected_point)}<br>"
                 f"after configured Z-only height correction<br>{vector(stabilized_point)}<br>"
-                f"correction ΔXYZ {vector(correction)} · "
+                f"correction 螖XYZ {vector(correction)} 路 "
                 f"manual reference (not fitted) {vector(reference)}<br><br>"
                 f"waist: {waist_text}<br>pelvis IMU: {imu_text}<br>"
                 f"metric depth: {depth_text}<br>"
-                f"depth inliers {payload.get('inlier_samples', 0)} / {payload.get('projected_samples', 0)} · "
+                f"depth inliers {payload.get('inlier_samples', 0)} / {payload.get('projected_samples', 0)} 路 "
                 f"inference {payload.get('inference_ms', 0):.1f} ms<br>"
                 f"<span style='color:#ff9f43'>{html.escape(str(payload.get('localization_rejection_reason') or ''))}</span><br>"
                 f"<span style='color:#d29922'>{html.escape(str(payload.get('extrinsic_status', '')))}</span><br>"
@@ -743,10 +743,10 @@ def create_window_class(QtCore: Any, QtGui: Any, QtWidgets: Any, pg: Any, gl: An
             self.update_recording(self.payload)
             self.state_label.setText(self._state_html(self.payload))
             if self.args.demo:
-                self.status.setText("offline demo · robust-v2 · no network or DDS")
+                self.status.setText("offline demo 路 robust-v2 路 no network or DDS")
             elif self.rgb is not None:
                 self.status.setText(
-                    f"RGB {self.rgb.fps():.1f} fps · robust-v2 · passive read-only"
+                    f"RGB {self.rgb.fps():.1f} fps 路 robust-v2 路 passive read-only"
                 )
 
         def shutdown(self) -> None:

@@ -1,17 +1,17 @@
-"""jetson_realsense_stream.py – run on the G1 Jetson NX
+﻿"""jetson_realsense_stream.py 鈥?run on the G1 Jetson NX
 
 Captures RGB + depth from the on-board D435i and sends two RTP/UDP streams to
 your laptop:
 
-• 5600/udp – H.264-encoded RGB (hardware encoder)
-• 5602/udp – RFC 4175 RAW 16-bit video with sampling=RGB (each depth sample
+鈥?5600/udp 鈥?H.264-encoded RGB (hardware encoder)
+鈥?5602/udp 鈥?RFC 4175 RAW 16-bit video with sampling=RGB (each depth sample
   duplicated into R, G and B channels so that the stream fits the RGB16
   family accepted by `rtpvrawpay`/`rtpvrawdepay`).  The receiver will extract
   the first channel and re-interpret it as 16-bit depth.
 
 Usage (on Jetson)
 -----------------
-python3 jetson_realsense_stream.py --client-ip 192.168.123.222 \
+python3 jetson_realsense_stream.py --client-ip <ROBOT_LAN_IP> \
         --width 640 --height 480 --fps 30
 
 Install runtime once:
@@ -116,7 +116,7 @@ def main() -> None:
             src_depth.emit("push-buffer", buf_d)
 
     except KeyboardInterrupt:
-        print("Interrupted – shutting down …")
+        print("Interrupted 鈥?shutting down 鈥?)
     finally:
         for s in (src_rgb, src_depth):
             s.emit("end-of-stream")

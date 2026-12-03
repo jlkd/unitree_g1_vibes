@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Non-disruptive D435i depth, optional stereo-IR, and IMU sender for G1.
 
 The normal process opens one RealSense pipeline containing depth, infrared 1,
@@ -44,7 +44,7 @@ import zlib
 
 
 DEFAULT_SERIAL = "346522073096"
-DEFAULT_CLIENT_IP = "192.168.123.222"
+DEFAULT_CLIENT_IP = "<ROBOT_LAN_IP>"
 DEFAULT_DEPTH_PORT = 5602
 DEFAULT_IR_PORT = 5603
 DEFAULT_IMU_PORT = 5605

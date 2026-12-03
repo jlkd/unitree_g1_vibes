@@ -1,4 +1,4 @@
-"""Real-time LiDAR-SLAM demo for a Livox MID-360.
+﻿"""Real-time LiDAR-SLAM demo for a Livox MID-360.
 
 Prerequisites
 -------------
@@ -14,7 +14,7 @@ You should see a live, growing point-cloud map in an Open3D window.
 """
 
 # Preset-controlled real-time SLAM demo for the Livox MID-360.
-# Choose INDOOR vs OUTDOOR at the top – parameters below are easy to tweak.
+# Choose INDOOR vs OUTDOOR at the top 鈥?parameters below are easy to tweak.
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ import os
 # instance *run_geoff_gui.py*) always operate in the same, right-handed world
 # frame:
 #
-# 1. Upside-down mounting (sensor rotated 180° about its **X-axis**) – this is
+# 1. Upside-down mounting (sensor rotated 180掳 about its **X-axis**) 鈥?this is
 #    enabled by default because the G-1 normally carries the MID-360 on the
 #    top of its head pointing *downwards*.  Override with
 #        LIVOX_MOUNT=normal
@@ -49,19 +49,19 @@ import os
 #        LIDAR_TILT_DEG=15     # magnitude in **degrees**
 #        LIDAR_TILT_AXIS=y     # axis to rotate about: x, y or z (default y)
 #
-#    Example – head pitched back about the *y*-axis by 15°:
+#    Example 鈥?head pitched back about the *y*-axis by 15掳:
 #        LIDAR_TILT_DEG=15  LIDAR_TILT_AXIS=y
 #
-#    Example – sensor rolled 10° to the left (rare):
+#    Example 鈥?sensor rolled 10掳 to the left (rare):
 #        LIDAR_TILT_DEG=10  LIDAR_TILT_AXIS=x
 #
 #    Positive angles follow the right-hand rule for the chosen axis.  The code
 #    applies the *inverse* rotation automatically so entering the physical
 #    tilt you observe is all that is required.
 #
-#    The code used to default to a non-zero angle (15° → later 25°) matching
+#    The code used to default to a non-zero angle (15掳 鈫?later 25掳) matching
 #    an early prototype where the MID-360 was pitched forwards.  The default
-#    is now **0°** so no correction is applied on a clean install.  Specify
+#    is now **0掳** so no correction is applied on a clean install.  Specify
 #    ``LIDAR_TILT_DEG`` if your physical mounting differs.
 # ---------------------------------------------------------------------------
 
@@ -75,16 +75,16 @@ if MOUNT not in _VALID_MOUNTS:
 import math  # standard
 
 # ------------------------------------------------------------------
-# Optional fixed tilt – *disabled by default* (0°).  Set the environment
+# Optional fixed tilt 鈥?*disabled by default* (0掳).  Set the environment
 # variables ``LIDAR_TILT_DEG`` and optionally ``LIDAR_TILT_AXIS`` to apply a
 # correction when the sensor is not perfectly level.
 # ------------------------------------------------------------------
 # Read axis & angle ----------------------------------------------------------
 
 # ------------------------------------------------------------------
-# Optional fixed tilt – default **0°** so no correction is applied unless
+# Optional fixed tilt 鈥?default **0掳** so no correction is applied unless
 # the user explicitly specifies their sensor inclination via the environment
-# variable *LIDAR_TILT_DEG*.  Geoff’s early configuration required a 25° pitch
+# variable *LIDAR_TILT_DEG*.  Geoff鈥檚 early configuration required a 25掳 pitch
 # (handled by a previous default) but the current standard platform mounts
 # the LiDAR level, therefore zero degrees is a safer starting point.
 # ------------------------------------------------------------------
@@ -93,8 +93,8 @@ _TILT_AXIS = os.environ.get("LIDAR_TILT_AXIS", "y").lower()
 if _TILT_AXIS not in {"x", "y", "z"}:
     raise SystemExit("LIDAR_TILT_AXIS must be one of 'x', 'y', 'z'")
 
-# Read the desired tilt angle (degrees) from the environment – fall back to
-# **0°** when not set or invalid so we do not apply any correction by
+# Read the desired tilt angle (degrees) from the environment 鈥?fall back to
+# **0掳** when not set or invalid so we do not apply any correction by
 # default.
 
 try:
@@ -102,11 +102,11 @@ try:
 except ValueError:
     _TILT_DEG = 0.0
 
-_R_MOUNT = None  # 4×4 homogeneous correction matrix (or *None* = identity)
+_R_MOUNT = None  # 4脳4 homogeneous correction matrix (or *None* = identity)
 
 # Build individual rotation matrices ------------------------------------------------
 
-# 1) Upside-down correction – 180° about sensor X (flip Y and Z)
+# 1) Upside-down correction 鈥?180掳 about sensor X (flip Y and Z)
 _R_FLIP = np.diag([1.0, -1.0, -1.0, 1.0]) if MOUNT == "upside_down" else np.eye(4)
 
 # 2) Fixed pitch about the **Y**-axis.  We follow the right-hand rule where a
@@ -166,7 +166,7 @@ if not np.allclose(_R_TOTAL, np.eye(4)):
     _R_MOUNT = _R_TOTAL
 
 # ---------------------------------------------------------------------------
-# KISS-ICP import logic – cope with package layout changes.
+# KISS-ICP import logic 鈥?cope with package layout changes.
 # ---------------------------------------------------------------------------
 
 KissICP = None  # type: ignore
@@ -196,7 +196,7 @@ if KissICP is None:
 try:
     from livox2_python import Livox2 as _Livox
 except Exception as e:
-    print("[INFO] livox2_python unavailable (", e, ") – falling back to SDK1.")
+    print("[INFO] livox2_python unavailable (", e, ") 鈥?falling back to SDK1.")
     from livox_python import Livox as _Livox
 
 # ---------------------------------------------------------------------------
@@ -270,7 +270,7 @@ class _Viewer:
         self._first = True
 
     # ------------------------------------------------------------------
-    # Thread-safe queues (very small – only last item matters)
+    # Thread-safe queues (very small 鈥?only last item matters)
     # ------------------------------------------------------------------
 
     def push(self, xyz: np.ndarray, pose: np.ndarray):
@@ -338,7 +338,7 @@ class _Viewer:
 class LiveSLAMDemo(_Livox):
     def __init__(self):
         # Use preset tuned for Livox FOV / scan pattern.
-        # Build a default configuration for KISS-ICP (API ≥ 1.2)
+        # Build a default configuration for KISS-ICP (API 鈮?1.2)
         try:
             from kiss_icp.config import load_config  # type: ignore
 
@@ -350,13 +350,13 @@ class LiveSLAMDemo(_Livox):
                 # resulting DataConfig instead.
                 cfg = load_config(config_file=None)
                 cfg.data.max_range = _P["max_range"]
-        except Exception as e:  # pragma: no cover – extremely old wheels
+        except Exception as e:  # pragma: no cover 鈥?extremely old wheels
             print("[KISS-ICP] Could not create config via load_config:", e)
             raise SystemExit(
-                "Your installed kiss-icp wheel is too old – please upgrade: `pip install -U kiss-icp`. "
+                "Your installed kiss-icp wheel is too old 鈥?please upgrade: `pip install -U kiss-icp`. "
             ) from e
 
-        # Apply preset specific tuning – works with both old & new cfg layouts
+        # Apply preset specific tuning 鈥?works with both old & new cfg layouts
         try:
             cfg.mapping.voxel_size = _P["voxel_size"]
             cfg.mapping.max_points_per_voxel = 30
@@ -384,27 +384,27 @@ class LiveSLAMDemo(_Livox):
             _sdk_kwargs.update(frame_time=_P["frame_time"], frame_packets=_P["frame_packets"])
 
         try:
-            super().__init__("mid360_config.json", host_ip="192.168.123.222", **_sdk_kwargs)  # type: ignore[arg-type]
+            super().__init__("mid360_config.json", host_ip="<ROBOT_LAN_IP>", **_sdk_kwargs)  # type: ignore[arg-type]
         except TypeError:
             # legacy SDK1 signature (no args or fewer kwargs)
             super().__init__()
 
     # ------------------------------------------------------------------
-    # Overridden callback – receives each raw frame
+    # Overridden callback 鈥?receives each raw frame
     # ------------------------------------------------------------------
 
     def handle_points(self, xyz: np.ndarray):  # noqa: D401
         """Process one LiDAR frame.
 
         Besides forwarding the frame to KISS-ICP we apply a *very* small
-        pre-filter that discards returns coming from the robot itself – more
-        specifically reflections from the G-1’s head that sit roughly at the
+        pre-filter that discards returns coming from the robot itself 鈥?more
+        specifically reflections from the G-1鈥檚 head that sit roughly at the
         same height as the MID-360.  Those points are extremely close to the
         sensor and can deteriorate both the SLAM solution and any downstream
         occupancy grid.  We therefore remove all returns that
 
         1. lie within a narrow vertical band around the LiDAR plane, **and**
-        2. are closer than ≈ 3 inches (8 cm) in the horizontal plane.
+        2. are closer than 鈮?3 inches (8 cm) in the horizontal plane.
 
         The numbers are intentionally conservative so legitimate nearby
         obstacles (for instance an actual wall that is <10 cm away) are still
@@ -413,10 +413,10 @@ class LiveSLAMDemo(_Livox):
 
         Environment variables
         --------------------
-        LIDAR_SELF_FILTER_RADIUS   – horizontal exclusion radius in metres
-                                     (default: 0.08 ≈ 3 in)
-        LIDAR_SELF_FILTER_Z        – half height of the vertical dead-band in
-                                     metres (default: 0.05 ≈ 2 in)
+        LIDAR_SELF_FILTER_RADIUS   鈥?horizontal exclusion radius in metres
+                                     (default: 0.08 鈮?3 in)
+        LIDAR_SELF_FILTER_Z        鈥?half height of the vertical dead-band in
+                                     metres (default: 0.05 鈮?2 in)
         """
 
         import os
@@ -426,8 +426,8 @@ class LiveSLAMDemo(_Livox):
         # 1.  Remove reflections from the robot itself (head / mounting)
         # ------------------------------------------------------------------
 
-        # Defaults intentionally generous – covers ≈12-inch radius around the
-        # sensor and ±24 cm in height which should safely encompass the G-1’s
+        # Defaults intentionally generous 鈥?covers 鈮?2-inch radius around the
+        # sensor and 卤24 cm in height which should safely encompass the G-1鈥檚
         # head even when the robot moves or tilts significantly.
         try:
             r_xy = float(os.environ.get("LIDAR_SELF_FILTER_RADIUS", 0.30))
@@ -440,7 +440,7 @@ class LiveSLAMDemo(_Livox):
             dist_xy = _np.linalg.norm(xyz[:, :2], axis=1)
             close = dist_xy < r_xy
 
-            # Vertical proximity to the LiDAR plane (z ≈ 0 in sensor coords)
+            # Vertical proximity to the LiDAR plane (z 鈮?0 in sensor coords)
             near_plane = _np.abs(xyz[:, 2]) < dz
 
             mask = ~(close & near_plane)
@@ -450,14 +450,14 @@ class LiveSLAMDemo(_Livox):
             if mask.sum() != xyz.shape[0]:
                 xyz = xyz[mask]
 
-        # KISS-ICP ≥1.2 expects (points, timestamps).  We don't have per-point
+        # KISS-ICP 鈮?.2 expects (points, timestamps).  We don't have per-point
         # timestamps readily available, so pass a zeros array of shape (N,).
         try:
             # Older kiss-icp (<1.3): expects only points
             self._slam.register_frame(xyz)
         except TypeError:
             # Newer kiss-icp (>=1.3): expects (points, twist) where twist is a
-            # per-point 6-vector [ω, v].  Pass a zero-twist to indicate "no
+            # per-point 6-vector [蠅, v].  Pass a zero-twist to indicate "no
             # motion" so that Sophus::SO3::exp() does not assert.
             import numpy as _np
 
@@ -476,15 +476,15 @@ class LiveSLAMDemo(_Livox):
         # an *upright* point cloud where +Z is up and +X points forward.
         # ------------------------------------------------------------------
         if _R_MOUNT is not None:
-            # Rotate every point – for row-major xyz we need to post-multiply
-            # by Rᵀ (equivalent to pre-multiplying the *column* vector).
+            # Rotate every point 鈥?for row-major xyz we need to post-multiply
+            # by R岬€ (equivalent to pre-multiplying the *column* vector).
             cloud = (cloud @ _R_MOUNT[:3, :3].T).astype(cloud.dtype, copy=False)
 
         if cloud.shape[0] > self._vis_max_points:
             step = int(cloud.shape[0] / self._vis_max_points) + 1
             cloud = cloud[::step]
 
-        # Current pose (4×4 matrix) – copy to avoid threading issues
+        # Current pose (4脳4 matrix) 鈥?copy to avoid threading issues
         pose = self._slam.last_pose.copy()  # type: ignore[attr-defined]
         if _R_MOUNT is not None:
             pose = _R_MOUNT @ pose

@@ -1,4 +1,4 @@
-# Passive robust cup coordinates
+﻿# Passive robust cup coordinates
 
 This path adds FOYES cup detection and metric RGB-D coordinates without
 starting any walking, arm, hand, or low-level command publisher. Keep it in a
@@ -7,7 +7,7 @@ an inference failure cannot affect the proven sensor/SLAM view.
 
 ## Components
 
-- `jetson_realsense_suite.py` runs on G1 PC2 (`192.168.123.164`). It preserves
+- `jetson_realsense_suite.py` runs on G1 PC2 (`<ROBOT_LAN_IP>`). It preserves
   Unitree's factory RGB service and sends colorized depth, stereo IR, IMU, and
   raw Z16 metric depth. TCP port 5604 includes depth/color calibration.
 - `g1_sensor_dashboard.py` is the existing laptop RGB/depth/IR/IMU/LiDAR
@@ -32,8 +32,8 @@ From the laptop:
 
 ```bash
 cd ~/unitree_g1_vibes
-scp jetson_realsense_suite.py unitree@192.168.123.164:~/
-ssh unitree@192.168.123.164
+scp jetson_realsense_suite.py unitree@<ROBOT_LAN_IP>:~/
+ssh unitree@<ROBOT_LAN_IP>
 ```
 
 On PC2:
@@ -41,7 +41,7 @@ On PC2:
 ```bash
 export PYTHONPATH="$HOME/venvs/realsense-g1/site-packages${PYTHONPATH:+:$PYTHONPATH}"
 python3 ~/jetson_realsense_suite.py \
-  --client-ip 192.168.123.222 \
+  --client-ip <ROBOT_LAN_IP> \
   --serial 346522073096
 ```
 

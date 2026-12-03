@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Depth-only RealSense sender for the Unitree G1 perception computer.
 
-This script is intended to run on the Jetson at ``192.168.123.164``.  It
+This script is intended to run on the Jetson at ``<ROBOT_LAN_IP>``.  It
 opens only the D435i depth sensor, converts Z16 depth into a colour-mapped
 viewer image, and sends that image to the laptop as RTP/H.264 payload 97.
 
@@ -24,7 +24,7 @@ from typing import Any, Optional, Sequence
 
 
 DEFAULT_SERIAL = "346522073096"
-DEFAULT_CLIENT_IP = "192.168.123.222"
+DEFAULT_CLIENT_IP = "<ROBOT_LAN_IP>"
 DEFAULT_PORT = 5602
 
 

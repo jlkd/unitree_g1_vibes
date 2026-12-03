@@ -1,11 +1,11 @@
-# Quick Start ⚡️
+﻿# Quick Start 鈿★笍
 
 If you only care about **seeing colour & depth images as quickly as possible** follow the steps below.  For *why* things are done this way see the other chapters.
 
 ## 1  Wiring & network
 
-• Connect the Intel RealSense **D435i** camera to the **Jetson NX** USB-C port.  
-• Make sure your laptop/desktop and the Jetson are on the **same subnet** (e.g. `192.168.123.*`). 
+鈥?Connect the Intel RealSense **D435i** camera to the **Jetson NX** USB-C port.  
+鈥?Make sure your laptop/desktop and the Jetson are on the **same subnet** (e.g. `192.168.123.*`). 
 
 > By default the scripts send/receive on UDP **ports 5600 (RGB) and 5602 (Depth)**.  Ensure these are not blocked by a firewall.
 
@@ -42,8 +42,8 @@ python3 jetson_realsense_stream.py --client-ip <PC-IP> --width 640 --height 480 
 You should see log output similar to:
 
 ```
-Using RealSense serial 901424060166  @ 640×480 30 fps
-GStreamer pipeline → 192.168.123.222 (RGB:H264→5600 | Depth:H264→5602)
+Using RealSense serial 901424060166  @ 640脳480 30 fps
+GStreamer pipeline 鈫?<ROBOT_LAN_IP> (RGB:H264鈫?600 | Depth:H264鈫?602)
 ```
 
 ## 4  Start the receiver on the laptop
@@ -56,4 +56,4 @@ An OpenCV window opens that shows **RGB** on the left and the **colour-mapped de
 
 Press **q** or **ESC** to quit.
 
-🎉 **Done!**   You are now streaming depth and colour in real-time at ~30 FPS over the network.
+馃帀 **Done!**   You are now streaming depth and colour in real-time at ~30 FPS over the network.

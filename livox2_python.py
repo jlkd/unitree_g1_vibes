@@ -1,14 +1,14 @@
-"""Wrapper for Livox-SDK **2** (push-mode, no broadcast).
+﻿"""Wrapper for Livox-SDK **2** (push-mode, no broadcast).
 
-Tested against Livox-SDK2 1.2.x – build it first:
+Tested against Livox-SDK2 1.2.x 鈥?build it first:
 
     git clone https://github.com/Livox-SDK/Livox-SDK2.git
     cd Livox-SDK2 && mkdir build && cd build
     cmake .. -DCMAKE_BUILD_TYPE=Release && make -j$(nproc)
-    sudo make install          # installs liblivox_lidar_sdk.so → /usr/local/lib
+    sudo make install          # installs liblivox_lidar_sdk.so 鈫?/usr/local/lib
 
 Create a JSON config (see livox_lidar_quick_start/mid360_config.json) that
-points the LiDAR to *your* host-IP (192.168.123.222) and save it e.g.
+points the LiDAR to *your* host-IP (<ROBOT_LAN_IP>) and save it e.g.
 as ``mid360_config.json`` in this repo.  Pass that path to ``Livox2``.
 """
 
@@ -151,7 +151,7 @@ class Livox2:
         self._verbose = os.environ.get("LIVOX_VERBOSE", "0").lower() in {"1", "true", "yes"}
 
         if not _lib.LivoxLidarSdkInit(self._config_path, host_ip.encode(), None):
-            raise RuntimeError("LivoxLidarSdkInit failed – check config path & JSON")
+            raise RuntimeError("LivoxLidarSdkInit failed 鈥?check config path & JSON")
 
         # Register callback *before* starting threads (matches vendor sample)
         self._cb = _PointCb(self._on_packet)
@@ -216,9 +216,9 @@ class Livox2:
             return
 
         # --------------------------------------------------------------
-        # Aggregate packets belonging to the same "frame" (full 360°)
+        # Aggregate packets belonging to the same "frame" (full 360掳)
         # --------------------------------------------------------------
-        # Each UDP packet contains only a tiny slice of a full scan – for the
+        # Each UDP packet contains only a tiny slice of a full scan 鈥?for the
         # MID-360 that's merely 96 points. Feeding such sparse subsets into a
         # SLAM backend like KISS-ICP is ineffective and typically produces an
         # empty map. The packet header provides a monotonically increasing
@@ -226,12 +226,12 @@ class Livox2:
         # the same rotation. We buffer points until the counter changes, then
         # emit the *previous* frame in one batch via ``handle_points``.
         #
-        # A small dictionary maps <lidar handle> → current frame accumulator so
+        # A small dictionary maps <lidar handle> 鈫?current frame accumulator so
         # that multi-lidar setups would still work (although untested).
         # --------------------------------------------------------------
 
         # ------------------------------------------------------------------
-        # Aggregate packets for ~1 full rotation (≈50 ms @ 20 Hz)
+        # Aggregate packets for ~1 full rotation (鈮?0 ms @ 20 Hz)
         # ------------------------------------------------------------------
         state = self.__dict__.setdefault("_frame_state", {})  # type: ignore[str-bytes-safe]
         buf, last_t = state.get(handle, ([], time.time()))
@@ -241,8 +241,8 @@ class Livox2:
         now = time.time()
         elapsed = now - last_t
 
-        # Heuristic flush conditions: either 0.2 s have passed (≈4 full scans
-        # at 20 Hz) *or* we already gathered ≥ 120 packets (~12 k points).
+        # Heuristic flush conditions: either 0.2 s have passed (鈮? full scans
+        # at 20 Hz) *or* we already gathered 鈮?120 packets (~12 k points).
         # A denser frame gives downstream algorithms like KISS-ICP much more
         # structure to work with and greatly improves map stability.
         if elapsed >= self._frame_time or len(buf) >= self._frame_packets:
@@ -253,7 +253,7 @@ class Livox2:
                 print("Exception in handle_points:", exc, file=sys.stderr)
 
             if self._verbose:
-                print(f"[Livox2] frame {frame_xyz.shape[0]} pts  (Δt={elapsed*1000:.1f} ms)")
+                print(f"[Livox2] frame {frame_xyz.shape[0]} pts  (螖t={elapsed*1000:.1f} ms)")
 
             buf = []
             last_t = now
@@ -278,8 +278,8 @@ class Livox2:
 if __name__ == "__main__":
     cfg = Path("mid360_config.json")
     if not cfg.exists():
-        # generate a bare-bones config for 192.168.123.222
-        host_ip = os.environ.get("HOST_IP", "192.168.123.222")
+        # generate a bare-bones config for <ROBOT_LAN_IP>
+        host_ip = os.environ.get("HOST_IP", "<ROBOT_LAN_IP>")
         data = {
             "MID360": {
                 "lidar_net_info": {
@@ -305,5 +305,5 @@ if __name__ == "__main__":
         cfg.write_text(json.dumps(data, indent=2))
         print("[Livox2] Wrote default mid360_config.json with host_ip", host_ip)
 
-    lidar = Livox2(cfg, host_ip="192.168.123.222")
+    lidar = Livox2(cfg, host_ip="<ROBOT_LAN_IP>")
     lidar.spin()

@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   Interactive stack explorer. The content below is lifted from the original
   stand-alone HTML file but turned into a Markdown page so that it is wrapped
   by the Material theme.  That way it inherits the site palette, header and
@@ -89,14 +89,14 @@
 <div id="wrapper">
   <div id="mynetwork"></div>
   <div id="info">
-    <h2>Welcome 👋</h2>
+    <h2>Welcome 馃憢</h2>
     <p>
       Click a node to learn what part it plays inside
       <strong>run_geoff_gui.py</strong>. Double-click a node to follow the
       "Source" link when available.
     </p>
     <p style="font-size:0.85rem;opacity:0.7">
-      Tip – drag the nodes around, zoom with the mouse-wheel.
+      Tip 鈥?drag the nodes around, zoom with the mouse-wheel.
     </p>
   </div>
 </div>
@@ -178,7 +178,7 @@
 </ul>
 <p>It also installs a global Qt <em>event-filter</em> so key-presses steer Geoff
 without the separate <code>keyboard_controller.py</code> thread.</p>
-<p><a href="https://github.com/your-repo/run_geoff_gui.py" target="_blank">Source ↗</a></p>`
+<p><a href="https://github.com/your-repo/run_geoff_gui.py" target="_blank">Source 鈫?/a></p>`
       },
       rs_rx: {
         title: '_rx_realsense (worker thread)',
@@ -188,13 +188,13 @@ without the separate <code>keyboard_controller.py</code> thread.</p>
 <h4 style="margin:0.8rem 0 0.3rem;font-size:0.9rem">Network ports</h4>
 <table class="mini">
   <tr><th>Port</th><th>Payload</th></tr>
-  <tr><td>5600/udp</td><td>RTP payload 96 · H.264-encoded RGB</td></tr>
-  <tr><td>5602/udp</td><td>RTP payload 97 · H.264-encoded colourised depth</td></tr>
+  <tr><td>5600/udp</td><td>RTP payload 96 路 H.264-encoded RGB</td></tr>
+  <tr><td>5602/udp</td><td>RTP payload 97 路 H.264-encoded colourised depth</td></tr>
 </table>
 
 <h4 style="margin:0.8rem 0 0.3rem;font-size:0.9rem">Sender&nbsp;CLI</h4>
 <pre style="background:var(--md-code-bg-color);padding:6px 8px;font-size:0.8rem">
-python3 jetson_realsense_stream.py --client-ip 192.168.123.222 \
+python3 jetson_realsense_stream.py --client-ip <ROBOT_LAN_IP> \
       --width 640 --height 480 --fps 30
 </pre>
 
@@ -203,31 +203,31 @@ python3 jetson_realsense_stream.py --client-ip 192.168.123.222 \
       rgb: {
         title: 'RGB stream',
         html:
-          '<p>8-bit BGR @ 30 FPS, 640×480. Encoded with the Jetson\'s ' +
+          '<p>8-bit BGR @ 30 FPS, 640脳480. Encoded with the Jetson\'s ' +
           'hardware H.264 encoder (<code>nvv4l2h264enc</code>).</p>'
       },
       depth: {
         title: 'Depth stream',
         html:
-          '<p>16-bit depth → colourised to 8-bit BGR so it can be ' +
+          '<p>16-bit depth 鈫?colourised to 8-bit BGR so it can be ' +
           'H.264-encoded as well.</p>'
       },
       lidar: {
         title: 'live_view (LiDAR worker)',
       html: `
-<p><strong>Livox MID-360</strong> UDP packets → NumPy XYZ points.</p>
+<p><strong>Livox MID-360</strong> UDP packets 鈫?NumPy XYZ points.</p>
 
 <h3 style="margin:0.8rem 0 0.4rem">Key files</h3>
 <ul style="font-size:0.9rem;line-height:1.4">
-  <li><code>livox2_python.py</code> &amp; <code>livox_python.py</code> – ctypes wrappers around the vendor SDKs.</li>
-  <li><code>live_points.py</code> – quick Open3D viewer to sanity-check the stream.</li>
-  <li><code>live_slam.py</code> – feeds frames into KISS-ICP.</li>
+  <li><code>livox2_python.py</code> &amp; <code>livox_python.py</code> 鈥?ctypes wrappers around the vendor SDKs.</li>
+  <li><code>live_points.py</code> 鈥?quick Open3D viewer to sanity-check the stream.</li>
+  <li><code>live_slam.py</code> 鈥?feeds frames into KISS-ICP.</li>
 </ul>
 
 <h3 style="margin:1rem 0 0.4rem">Mini tech-stack</h3>
 <table class="mini">
   <tr><th>Layer</th><th>Role</th></tr>
-  <tr><td>Livox-SDK&nbsp;2</td><td>Discovers sensor, converts UDP → Cartesian</td></tr>
+  <tr><td>Livox-SDK&nbsp;2</td><td>Discovers sensor, converts UDP 鈫?Cartesian</td></tr>
   <tr><td>ctypes wrapper</td><td>Exposes each packet as NumPy array</td></tr>
   <tr><td>NumPy</td><td>Zero-copy lingua-franca for Python</td></tr>
   <tr><td>KISS-ICP</td><td>Odometry & voxel-hash map</td></tr>
@@ -240,7 +240,7 @@ python3 jetson_realsense_stream.py --client-ip 192.168.123.222 \
 <p><strong>KISS-ICP</strong> runs in a background thread turning raw frames into odometry &amp; a growing map.</p>
 <h4 style="margin:0.7rem 0 0.3rem;font-size:0.9rem">Data-flow</h4>
 <pre style="background:var(--md-code-bg-color);padding:6px 8px;font-size:0.8rem">
-LiDAR frame → KISS-ICP → { pose 4×4, local voxel map } → Qt GUI
+LiDAR frame 鈫?KISS-ICP 鈫?{ pose 4脳4, local voxel map } 鈫?Qt GUI
 </pre>
 <h4 style="margin:0.8rem 0 0.3rem;font-size:0.9rem">Highlights</h4>
 <ul style="font-size:0.9rem;line-height:1.4">
@@ -252,40 +252,40 @@ LiDAR frame → KISS-ICP → { pose 4×4, local voxel map } → Qt GUI
       teleop: {
         title: 'Keyboard tele-op',
       html: `
-<p>Captures <kbd>W&nbsp;A&nbsp;S&nbsp;D</kbd>/<kbd>↑ ← ↓ →</kbd> and publishes velocity commands via ZeroMQ.</p>
+<p>Captures <kbd>W&nbsp;A&nbsp;S&nbsp;D</kbd>/<kbd>鈫?鈫?鈫?鈫?/kbd> and publishes velocity commands via ZeroMQ.</p>
 
 <h4 style="margin:0.8rem 0 0.3rem;font-size:0.9rem">FSM cheat-sheet</h4>
 <table class="mini">
   <tr><th>FSM&nbsp;ID</th><th>State</th><th>Use</th></tr>
-  <tr><td>0</td><td>Zero-Torque</td><td>Motors off – safe to handle legs</td></tr>
-  <tr><td>1</td><td>Damp</td><td>Viscous damping – default power-on</td></tr>
-  <tr><td>4</td><td>Stand-up</td><td>Firmware stand – good after Damp</td></tr>
+  <tr><td>0</td><td>Zero-Torque</td><td>Motors off 鈥?safe to handle legs</td></tr>
+  <tr><td>1</td><td>Damp</td><td>Viscous damping 鈥?default power-on</td></tr>
+  <tr><td>4</td><td>Stand-up</td><td>Firmware stand 鈥?good after Damp</td></tr>
   <tr><td>200</td><td><strong>Start</strong></td><td>Balance controller & gait planner</td></tr>
 </table>
 <h4 style="margin:1rem 0 0.3rem;font-size:0.9rem">Bring-up sequence</h4>
 <ol style="font-size:0.85rem;padding-left:1.2rem;line-height:1.4">
-  <li><code>Damp</code> – joints soft.</li>
-  <li><code>Stand-up</code> (FSM&nbsp;4) – firmware extends legs part-way.</li>
-  <li>Raise <code>SetStandHeight</code> until <code>mode</code> flips 2→0.</li>
+  <li><code>Damp</code> 鈥?joints soft.</li>
+  <li><code>Stand-up</code> (FSM&nbsp;4) 鈥?firmware extends legs part-way.</li>
+  <li>Raise <code>SetStandHeight</code> until <code>mode</code> flips 2鈫?.</li>
   <li><code>BalanceStand(0)</code>.</li>
   <li>Re-send final <code>SetStandHeight</code>.</li>
-  <li><code>Start</code> (FSM&nbsp;200) – engage walking controller.</li>
+  <li><code>Start</code> (FSM&nbsp;200) 鈥?engage walking controller.</li>
 </ol>`
       },
       rs_cam: {
         title: 'Intel RealSense D435i',
         html:
           '<p>Stereo RGB-D camera delivering depth & colour over USB3. ' +
-          'Configured to 640×480 @ 30 FPS for low latency.</p>'
+          'Configured to 640脳480 @ 30 FPS for low latency.</p>'
       },
       lidar_sensor: {
         title: 'Livox MID-360',
         html:
-          '<p>360° spinning LiDAR providing 100 k pts/s. UDP multicast ' +
+          '<p>360掳 spinning LiDAR providing 100 k pts/s. UDP multicast ' +
           'packets are parsed by the Python SDK wrapper.</p>'
       },
       user: {
-        title: 'That’s you!',
+        title: 'That鈥檚 you!',
         html:
           '<p>Use the keyboard/game-pad to drive; watch the combined sensor ' +
           'data update in real-time.</p>'
@@ -295,9 +295,9 @@ LiDAR frame → KISS-ICP → { pose 4×4, local voxel map } → Qt GUI
         html:
           '<p><strong>NVIDIA Jetson Xavier NX</strong> that sits on the robot ' +
           'itself.  Runs two main Python services:</p>' +
-          '<ul><li><code>jetson_realsense_stream.py</code> – captures RGB & depth, ' +
+          '<ul><li><code>jetson_realsense_stream.py</code> 鈥?captures RGB & depth, ' +
           'encodes them with the hardware H.264 engine and multicasts RTP.</li>' +
-          '<li><code>livox2_python.py</code> – ingests Livox UDP packets, does ' +
+          '<li><code>livox2_python.py</code> 鈥?ingests Livox UDP packets, does ' +
           'basic filtering then forwards them to the ground-station.</li></ul>' +
           '<p>Receives velocity commands from the tele-op thread and passes ' +
           'them to the Unitree low-level controller.</p>'

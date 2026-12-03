@@ -1,11 +1,11 @@
-# G1 High-Level Mode Switching and FSM Guide
+﻿# G1 High-Level Mode Switching and FSM Guide
 
 This guide records the mode behavior observed on this G1 EDU and explains how
 to switch and verify modes without confusing the waist-controller variant,
 the walk/run controller version, or low-level development control.
 
 The robot-facing network interface on this laptop is `eno2` with address
-`192.168.123.222/24`.
+`<ROBOT_LAN_IP>/24`.
 
 ## 1. Two independent distinctions
 
@@ -18,18 +18,18 @@ They must not be treated as the same distinction.
 
 | FSM ID | Meaning | Waist/version note |
 |---:|---|---|
-| `0` | Zero Torque / 零力矩 | No balance control; motors are passive. An unsupported robot can collapse. |
-| `1` | Damping / 阻尼 | No balance control; motors provide damping. Emergency fallback. |
-| `2` | Position-controlled squat / 位控下蹲 | No balance control. |
-| `3` | Position-controlled sit / 位控落座 | No balance control. |
-| `4` | Locked stand or ready / 锁定站立、准备 | No balance controller; prepares the robot for motion control. |
+| `0` | Zero Torque / 闆跺姏鐭?| No balance control; motors are passive. An unsupported robot can collapse. |
+| `1` | Damping / 闃诲凹 | No balance control; motors provide damping. Emergency fallback. |
+| `2` | Position-controlled squat / 浣嶆帶涓嬭共 | No balance control. |
+| `3` | Position-controlled sit / 浣嶆帶钀藉骇 | No balance control. |
+| `4` | Locked stand or ready / 閿佸畾绔欑珛銆佸噯澶?| No balance controller; prepares the robot for motion control. |
 | `200` | Legacy `Start` state | Present in older SDK documentation; not observed during the live tests on this robot. |
-| `500` | Regular motion / 常规运控 | Controller for the locked or 1-DoF waist configuration. |
-| `501` | Regular motion, 3-DoF waist / 常规运控-3DoF-waist | Current unlocked-waist regular controller. |
-| `702` | Lie-down/stand-up transition / 躺起 | Transitional behavior. |
-| `706` | Balanced squat/stand / 平衡下蹲、蹲起 | Transitional behavior. |
-| `801` | Older walk/run controller / 走跑运控 | Legacy value documented for the 29-DoF controller. |
-| `802` | Updated walk/run controller / 走跑运控 | Replaces `801` on 29-DoF systems using `ai_sport` 8.6.x.x or later. |
+| `500` | Regular motion / 甯歌杩愭帶 | Controller for the locked or 1-DoF waist configuration. |
+| `501` | Regular motion, 3-DoF waist / 甯歌杩愭帶-3DoF-waist | Current unlocked-waist regular controller. |
+| `702` | Lie-down/stand-up transition / 韬鸿捣 | Transitional behavior. |
+| `706` | Balanced squat/stand / 骞宠　涓嬭共銆佽共璧?| Transitional behavior. |
+| `801` | Older walk/run controller / 璧拌窇杩愭帶 | Legacy value documented for the 29-DoF controller. |
+| `802` | Updated walk/run controller / 璧拌窇杩愭帶 | Replaces `801` on 29-DoF systems using `ai_sport` 8.6.x.x or later. |
 
 For this robot, unlocking the waist and selecting regular motion produced
 `FSM 501`. The earlier locked-waist selection produced `FSM 500`. Selecting

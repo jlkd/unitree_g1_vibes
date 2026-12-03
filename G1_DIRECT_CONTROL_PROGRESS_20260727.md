@@ -1,11 +1,11 @@
-# G1 direct-control progress — 2026-07-27
+﻿# G1 direct-control progress 鈥?2026-07-27
 
 ## Stop state
 
 Work stopped because the robot battery is low. No further robot command should
 be sent until the battery is charged.
 
-- Robot-facing interface used: `eno2` (`192.168.123.222/24`).
+- Robot-facing interface used: `eno2` (`<ROBOT_LAN_IP>/24`).
 - Arm preflight observed factory `ai` ownership, FSM `802`, and `fsm_mode 0`.
 - The final arm process exited with code 0.
 - The `rt/arm_sdk` publisher was closed.
@@ -115,12 +115,12 @@ robot is secured on a rated hanger with both feet clear. Only then enter
 Damping/FSM 1 and use the hardware command documented in
 `g1_native_control/README.md`.
 
-## Resumed suspended-leg test — 2026-07-28
+## Resumed suspended-leg test 鈥?2026-07-28
 
 After the operator confirmed adequate battery, rated suspension, both feet
 clear, sweep clearance, and remote/e-stop readiness:
 
-- `eno2` and `192.168.123.161` connectivity passed;
+- `eno2` and `<ROBOT_LAN_IP>` connectivity passed;
 - the controller's offline self-tests passed;
 - the robot was switched from FSM 802 to FSM 1 and FSM 1 was read back;
 - the original `-0.20/+0.40/-0.20 rad` profile was rejected before ownership
